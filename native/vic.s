@@ -56,6 +56,15 @@ _erase:
 
 _present:
     jsr _video
+    ; Shutter the old picture first. Avoid new linework flashing through
+    ; the previous scene's colours. Leave the text pane intact.
+    ldx #127
+    lda #0
+:   .repeat 5,n
+    sta $c000+128*n,x
+    .endrepeat
+    dex
+    bpl :-
     ; Unveil each row after both planes are in place.
     .repeat 16,row
     ldx #0
@@ -74,7 +83,8 @@ _present:
     dex
     bpl :-
     .endrepeat
-    rts
+    jmp _initLights
+.import _initLights
 
 ; Column 32 of the last row starts at $ff00. On the 128 this is the
 ; MMU window followed by RAM IRQ stubs used even during disk operations.
@@ -127,7 +137,7 @@ _fetch:
     ; The entire copy runs below $8000. Never execute code through the cart.
     sei
     clc
-    adc #4
+    adc #5
     sta $de00
     lda $01
     pha
@@ -136,7 +146,7 @@ _fetch:
     lda #6
     sta $de02
     ldx #0
-:   .repeat 22,p
+:   .repeat 23,p
     lda $8000+256*p,x
     sta $a800+256*p,x
     .endrepeat
@@ -144,11 +154,6 @@ _fetch:
     beq @tail
     jmp :-
 @tail:
-    ldx #127
-:   lda $9600,x
-    sta $be00,x
-    dex
-    bpl :-
     lda #4
     sta $de02
     pla

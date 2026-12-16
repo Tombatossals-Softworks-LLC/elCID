@@ -62,7 +62,7 @@ page:
     cmp #$a0
     bcc page
     inx
-    cpx #5
+    cpx #6
     bne bank
     lda #4
     sta $de02

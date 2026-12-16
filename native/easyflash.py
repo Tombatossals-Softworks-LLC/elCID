@@ -14,13 +14,13 @@ def create(output):
     assert len(start)==8192 and start[-4:-2]==b'\x00\xe0'
     hdr=struct.pack(">16sIHHBB6x32s",b"C64 CARTRIDGE   ",64,0x100,32,1,0,b"EL CID CAMPEADOR - LEYENDA")
     prg=Path('game.prg').read_bytes()
-    assert prg[:2]==b'\x01\x08' and len(prg)<=32769
+    assert prg[:2]==b'\x01\x08' and len(prg)<=40961
     marker=b'\x00CID-EF-1'
     assert prg.count(marker)==1
     payload=b'\0'+prg[2:].replace(marker,b'\x01CID-EF-1')
     cart=bytearray(hdr+chip(0,0xa000,start))
-    for n in range(4):
+    for n in range(5):
         cart.extend(chip(1+n,0x8000,payload[n*8192:(n+1)*8192]))
     for i in range(1,41):
-        cart.extend(chip(4+i,0x8000,Path(f"r{i:02}.prg").read_bytes()[2:]))
+        cart.extend(chip(5+i,0x8000,Path(f"r{i:02}.prg").read_bytes()[2:]))
     output.write_bytes(cart)

@@ -45,14 +45,14 @@ u8 is_pal(void);
 void __fastcall__ music_init(u8 palmode);
 void __fastcall__ music_mode(u8 mode);
 void __fastcall__ music_fx(u8 effect);
-void music_tick(void);
+u8 music_tick(void);
+void __fastcall__ animate(u8 frame);
 
 typedef struct {
     u8 version, rm, flags[64], loc[31], check;
 } State;
 static State g, prior, saved;
 static u8 undo, sound=1, mode, verb, noun, finish, frames, len;
-#include "luces.h"
 static char input[30], line[208], last[30];
 static const char * const dirName[]={"Norte","Sur","Este","Oeste","Sube","Baja"};
 static const u8 deeds[]={22,24,26,27,28,29,30};
@@ -134,10 +134,11 @@ static void ribbon(const char *title) {
     at(0,16,BAND);
     repeat(40,32);
     at(1,16,BAND);
-    glyph('*');
+    glyph(1);
     glyph(32);
     print(title);
     at(28,16,INK);
+    glyph(7);
     print(" Honra ");
     glyph('0'+honour());
     print("/7 ");
@@ -146,7 +147,8 @@ static void status(void) {
     u8 i,x=1,any=0;
     const u8 *road=routes+6*g.rm;
     clear(22,2);
-    at(1,22,AQUA);
+    at(0,22,AQUA);
+    glyph(6);
     print("Rumbos ");
     hue=WHITE;
     for(i=0;i<6;i++) if(road[i]) {
@@ -166,12 +168,19 @@ static void status(void) {
         print("F1 Ayuda  F3 Bolsa  F5 Pista  F7 Honra");
     }
 }
+/* The musicians change with the landscape, including after DESHAZ
+   or RECUPERA. A room change within a region keeps the phrase going. */
+static const u8 songs[]={
+    0, 2,2,2,2,2,2,2, 6,6,6,6, 7,7,7,7,7,7,
+    8,8,8,8,8,8,8,8, 7,9,10,6,10,7,9
+};
 static void describe(void) {
     const u8 *p;
     u8 text=desc[g.rm];
     for(p=changes;*p;p+=3) {
         if(p[0]==g.rm && g.flags[p[1]]) {text=p[2];break;}
     }
+    song(songs[g.rm]);
     ribbon(names[g.rm]);
     tell(text,WHITE);
     status();
@@ -180,13 +189,13 @@ static void describe(void) {
 /* A frame clock instead of delay loops keeps the lute and cursor in time.
    The KERNAL IRQ continues to poll the keyboard on both machines. */
 static u8 key(u8 cursor) {
-    u8 c;
+    u8 c=0;
     do {
-        while(RAM(0xd012)!=85) {}
-        while(RAM(0xd012)==85) {}
+        while(RAM(0xd012)!=196) {}
+        while(RAM(0xd012)==196) {}
+        if(!music_tick()) continue;
         ++frames;
-        music_tick();
-        if(!(frames&3)) animate();
+        if(PICTURE && !(frames&1)) animate(frames);
         if(cursor && !(frames&15)) {
             at(2+len,24,GOLD);
             glyph((frames&16)?'_':' ');
@@ -197,10 +206,11 @@ static u8 key(u8 cursor) {
 }
 static void blankPrompt(void) {
     clear(24,1);
-    at(1,24,GOLD);
+    at(0,24,GOLD);
+    glyph(2);
     glyph('>');
-    at(30,24,SILVER);
-    print("F1");
+    at(30,24,0x90);
+    glyph(4); glyph(2);
 }
 static void readLine(void) {
     u8 c;
@@ -248,7 +258,7 @@ static void loadPic(u8 id) {
     u8 c;
     if(PICTURE==id) return;
     RAM(0xd015)=0;
-    frames=16;
+    frames=0;
 #ifdef __C64__
     if(cartridge) {
         fetch(id);
@@ -269,7 +279,7 @@ static void loadPic(u8 id) {
         clear(24,1);
         at(1,24,GOLD);
         print("Leyendo el cantar...");
-        if(cbm_load(name,8,PAGE)==5760) {
+        if(cbm_load(name,8,PAGE)==5888) {
 #ifdef __C128__
             retain(id);
 #endif
@@ -305,6 +315,8 @@ static u8 disk(u8 reading) {
     u8 error,i;
     int bytes;
     char err[40];
+    /* Release sprite DMA before the timing-sensitive serial handshake. */
+    RAM(0xd015)=0;
     music_mode(0);
     if(cbm_open(15,8,15,"")) goto fail;
     if(cbm_open(2,8,2,reading?"0:GESTA,S,R":"@0:GESTA,S,W")) {
@@ -393,10 +405,19 @@ static void travel(u8 d) {
     g.rm=dest;
     loadPic(g.rm);
     describe();
-    effect(2);
+    switch(dest) {
+    case 7: case 19: case 23: case 30: effect(9); break;
+    case 8: case 9: case 29: effect(10); break;
+    case 4: case 6: case 10: case 22: case 24: case 25: effect(14); break;
+    default: effect(g.flags[5]?2:14);
+    }
 }
 
 /* The order of same-verb rules matters, e.g. the sealed chests. */
+static const u8 actionSound[]={
+    0,13,14,7,8,2,12,2,12,6,2,9,12,13,10,12,10,10,
+    0,0,0,0,8,12,3,8,10,3,3,3,11,6,14,2
+};
 static u8 special(void) {
     const u8 *p;
     u8 f;
@@ -415,8 +436,9 @@ static u8 special(void) {
         if(f==12) loadPic(36);
         if(f==17) loadPic(37);
         tell(p[13],finish==1?RED:WHITE);
+        if(f && f<sizeof(actionSound)) effect(actionSound[f]);
+        else if(p[9] || p[11]) effect(6);
         if(honour()>SCORE) {
-            effect(3);
             ribbon(names[g.rm]);
         }
         if(p[9] || p[11]) status();
@@ -443,12 +465,49 @@ static void journal(void) {
     center(17,GOLD,"Las siete gestas");
     for(i=0;i<7;i++) {
         at((i&1)?21:3,18+(i>>1),g.flags[deeds[i]]?GREEN:SILVER);
-        glyph(g.flags[deeds[i]]?'*':'-');
+        glyph(g.flags[deeds[i]]?1:'-');
         glyph(32);
         print(deedsText[i]);
     }
     at(21,21,AQUA);
     print("Leyenda con 6");
+}
+/* The title and credits share the current miniature, including its
+   moving highlights. No disk swap or change of game state is needed. */
+static void banner(u8 x) {
+    u8 i;
+    for(i=0;i<3;i++) {
+        at(x,19+i,0x72);
+        glyph(16+3*i);
+        glyph(17+3*i);
+        glyph(18+3*i);
+    }
+    at(x,22,GOLD);
+    glyph(4);glyph(2);glyph(5);
+}
+static void flourish(u8 y) {
+    at(3,y,0x90);
+    glyph(4); repeat(14,3); hue=GOLD;
+    glyph(8);glyph(2);glyph(2);glyph(8);
+    hue=0x90; repeat(14,3); glyph(5);
+}
+static void credits(void) {
+    u8 c,back=mode;
+    clear(16,9);
+    flourish(16);
+    center(17,GOLD,"Tombatossals Softworks LLC");
+    banner(4); banner(33);
+    center(19,AQUA,"Hecho por");
+    center(20,WHITE,"David Abellán");
+    center(21,WHITE,"Ignacio Pineda");
+    center(22,WHITE,"Pablo Huguet");
+    flourish(23);
+    center(24,SILVER,"RETURN  Volver");
+    song(9);
+    announce(0xaf);
+    do {c=key(0);} while(c!=CR && c!=32 && c!='C');
+    READY=0;
+    song(back);
 }
 static void play(void) {
     parse();
@@ -470,60 +529,48 @@ static void play(void) {
         strcat(line,objects[noun]);
         strcat(line,".");
         paragraph(line,GREEN);
+        effect(verb==3?7:(noun==14 || noun==29)?8:6);
         status();
         return;
     }
     switch(verb) {
-    case 4: list(CARRY);break;
+    case 4: list(CARRY);effect(13);break;
     case 12:
-        paragraph("MIRA, COGE, DEJA, HABLA CON, LEE.\nN S E O, SUBE, BAJA. Usa N por Ñ.\nF3 Bolsa    F5 Pista    F7 Gestas\nGRABA y RECUPERA usan la unidad 8.\nDESHAZ retrocede. MUSICA cambia sonido",AQUA);
+        paragraph("MIRA, COGE, DEJA, HABLA CON, LEE.\nN S E O, SUBE, BAJA. Usa N por Ñ.\nF3 Bolsa    F5 Pista    F7 Gestas\nGRABA y RECUPERA usan la unidad 8.\nDESHAZ retrocede. MUSICA y CREDITOS",AQUA);
         break;
     case 46:
-        if(disk(0)) paragraph("Partida grabada.",GREEN);
+        if(disk(0)) {paragraph("Partida grabada.",GREEN);effect(7);}
         else block("No pude grabar. Comprueba el disco.");
         break;
     case 47:
-        if(disk(1)) paragraph("Partida recuperada. MIRA para leer.",GREEN);
+        if(disk(1)) {paragraph("Partida recuperada. MIRA para leer.",GREEN);effect(13);}
         else block("No hay una partida válida en el disco.");
         break;
     case 48: paragraph("Eso funcionaba en otra cueva, amigo.",AQUA);break;
     case 49: paragraph("De los sos ojos tan fuertemientre\nllorando... El juglar te cede la voz.",GOLD);effect(5);break;
-    case 50: paragraph("Bailas una estampida. Babieca lleva\nel compás con un casco.",GOLD);break;
-    case 51: paragraph("¡Salve, Campeador! Castilla responde.",GOLD);break;
+    case 50: paragraph("Bailas una estampida. Babieca lleva\nel compás con un casco.",GOLD);effect(15);break;
+    case 51: paragraph("¡Salve, Campeador! Castilla responde.",GOLD);effect(12);break;
     case 54: tell(hint[g.rm],AQUA);break;
-    case 55: journal();break;
+    case 55: journal();effect(13);break;
     case 56:
         sound=!sound;
         song(mode);
         paragraph(sound?"Vuelve el juglar.":"El juglar calla.",GOLD);
         break;
     case 57: rewindTurn();break;
+    case 58: credits();describe();break;
     default: block("No puedes hacerlo aquí. F5 da pistas.");
     }
 }
 
 static void logo(void) {
-    /* Two-by-two enlargement of each capital, with a gilt lower facet. */
-    u8 i,r,b,j,x;
-    const u8 *p;
-    u8 tile[8];
-    for(i=0;i<6;i++) {
-        p=font+(u16)"EL CID"[i]*8;
-        for(b=0;b<4;b++) {
-            for(r=0;r<4;r++) {
-                x=p[r+(b&2)*2];
-                if(b&1) x<<=4;
-                j=0;
-                if(x&128) j|=192;
-                if(x&64) j|=48;
-                if(x&32) j|=12;
-                if(x&16) j|=3;
-                tile[2*r]=tile[2*r+1]=j;
-            }
-            at(14+2*i+(b&1),17+(b>>1),(b&2)?GOLD:WHITE);
-            pixels=tile;
-            stamp();
-        }
+    static const u8 columns[]={12,13,15,16,20,21,23,24,26,27};
+    u8 row,i;
+    pixels=initials;
+    for(row=0;row<2;row++) for(i=0;i<10;i++) {
+        at(columns[i],17+row,row?GOLD:WHITE);
+        stamp();
+        pixels+=8;
     }
 }
 static void title(void) {
@@ -533,16 +580,22 @@ static void title(void) {
     g.version=g.rm=1;
     memcpy(g.loc,startLoc,31);
     loadPic(33);
-    clear(16,9);
-    logo();
-    center(19,GOLD,"*  C A M P E A D O R  *");
-    center(21,SILVER,"Desterrado por el rey, te quedan");
-    center(22,SILVER,"nueve días para dejar Castilla.");
-    center(23,AQUA,"RETURN  Partir     R  Recuperar");
-    song(1);
-    announce(0xab);
-    do { c=key(0); } while(c!=CR && c!='R' && c!=32);
-    READY=0;
+    for(;;) {
+        clear(16,9);
+        flourish(16);
+        logo();
+        center(19,GOLD,"\002  C A M P E A D O R  \002");
+        flourish(20);
+        center(21,SILVER,"Desterrado por el rey, te quedan");
+        center(22,SILVER,"nueve días para dejar Castilla.");
+        center(23,AQUA,"RETURN Partir  R Recuperar  C Créditos");
+        song(1);
+        announce(0xab);
+        do { c=key(0); } while(c!=CR && c!='R' && c!=32 && c!='C');
+        READY=0;
+        if(c!='C') break;
+        credits();
+    }
     song(2);
     if(c=='R' && disk(1)) return;
     loadPic(1);
@@ -566,11 +619,12 @@ static u8 ending(void) {
             center(20,GOLD,"Hoy los reyes de España");
             center(21,GOLD,"sus parientes son.");
         } else center(20,SILVER,"Con seis gestas serás leyenda.");
-        center(23,AQUA,"RETURN  Volver a la portada");
+        center(23,AQUA,"RETURN  Portada     C  Créditos");
     }
     announce(0xad);
-    do { c=key(0); } while(c!=CR && (finish!=1 || c!='R'));
+    do { c=key(0); } while(c!=CR && (finish!=1 || c!='R') && (finish==1 || c!='C'));
     READY=0;
+    if(c=='C') credits();
     if(c=='R') {song(2);rewindTurn();return 0;}
     return 1;
 }
@@ -579,7 +633,6 @@ int main(void) {
     erase();
     video();
     music_init(is_pal());
-    initLights();
     for(;;) {
         title();
         for(;;) {

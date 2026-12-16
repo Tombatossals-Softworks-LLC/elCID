@@ -9,7 +9,7 @@ const rgb=['000000','ffffff','953e40','80d8cc','a54ba4','59b751','403499','e3ec8
   .map(s=>s.match(/../g).map(x=>parseInt(x,16)));
 function vec(r,g,b){
   let y=.28*r+.56*g+.16*b;
-  return [y,(r-y)*.55,(b-y)*.48];
+  return [y,(r-y)*.60,(b-y)*.54];
 }
 const pal=rgb.map(c=>vec(...c));
 function dist(a,b){return (a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2}
@@ -28,9 +28,19 @@ function pack(src,x0,y0,x1,y1){
   for(let y=0;y<128;y++)for(let x=0;x<320;x++){
     grid.push(sample(src,x0+w*x,y0+h*y,x0+w*(x+1),y0+h*(y+1)));
   }
-  const offsets=[-1,1,-320,320];
+  const ditherStrength=[];
   let px=grid.map((c,n)=>{
-    const sharp=c.map((v,k)=>Math.max(0,Math.min(255,v*1.34-.085*offsets.reduce((t,d)=>t+(grid[n+d]||c)[k],0))));
+    const x=n%320, y=Math.floor(n/320);
+    const adjacent=[x?grid[n-1]:c,x<319?grid[n+1]:c,y?grid[n-320]:c,y<127?grid[n+320]:c];
+    // Deliberately avoid stippling silhouettes, eyes and fine architecture.
+    const near=adjacent.map(p=>Math.abs(p[0]-c[0])*.28+Math.abs(p[1]-c[1])*.56+Math.abs(p[2]-c[2])*.16);
+    const contrast=Math.min(1,near.reduce((a,b)=>a+b,0)/215);
+    // Limit isolated dots in broad areas of flat sky as well as along edges.
+    ditherStrength.push(.014+.023*Math.max(0,1-Math.abs(contrast-.28)*2.6));
+    const sharp=c.map((v,k)=>{
+      const detail=adjacent.reduce((t,p)=>t+v-p[k],0)*.092;
+      return Math.max(0,Math.min(255,v+detail));
+    });
     return vec(...sharp);
   });
   let ds = new Float64Array(64*16), mix = new Float64Array(64);
@@ -44,7 +54,7 @@ function pack(src,x0,y0,x1,y1){
       for(let i=0;i<64;i++){
         const da=ds[a*64+i],db=ds[b*64+i],u=Math.max(0,Math.min(1,.5+(da-db)/(2*len)));
         const miss=da-u*(da-db+len-u*len);
-        err+=.55*Math.min(da,db)+.45*miss;
+        err+=.62*Math.min(da,db)+.38*miss;
         if(err>=best)break;
       }
       if(err<best){paper=a;ink=b;best=err}
@@ -55,7 +65,7 @@ function pack(src,x0,y0,x1,y1){
       const frac=.5+(ds[paper*64+i]-ds[ink*64+i])/(2*dist(pal[paper],pal[ink]));
       const x=i%8,y=i>>3;
       const dither=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5][(x&3)+4*(y&3)];
-      if(frac>.5+(dither-7.5)*.045)snap[cell*8+y]|=128>>x;
+      if(frac>.5+(dither-7.5)*ditherStrength[at+y*320+x])snap[cell*8+y]|=128>>x;
     }
   }
   return snap;

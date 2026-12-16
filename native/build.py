@@ -2,7 +2,8 @@
 from collections import Counter
 from pathlib import Path
 import os, sys, shutil, tempfile, textwrap, subprocess, re
-from font import charset, encode
+from luces import animation
+from font import capitals, charset, encode
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -48,7 +49,7 @@ def dictionary(f,messages):
 def tables():
     import prosa as P
     dirs="nseoud"
-    verbs=dict(S.VERB, pista=54, gestas=55, honra=55, musica=56, deshaz=57,
+    verbs=dict(S.VERB, pista=54, gestas=55, honra=55, musica=56, deshaz=57, creditos=58,
                deshacer=57, guia=12, **{"?":12,"m":1,"x":1})
     for i,words in enumerate(("n norte","s sur","e este","o oeste w","u sube arriba","d baja abajo")):
         for w in words.split(): verbs[w]=64+i
@@ -70,6 +71,7 @@ def tables():
         return len(prose)-1
     with open("data.h","w") as f:
         data(f,"font",charset())
+        data(f,"initials",capitals())
         data(f,"startLoc",[0]+[it[2] for it in S.ITEMS.values()])
         data(f,"canTake",[0]+[it[3] for it in S.ITEMS.values()])
         strings(f,"objects",items)
@@ -112,7 +114,7 @@ def build():
     for i in range(1,41):
         art=(HERE/"art"/f"{i:02}.vic").read_bytes()
         assert len(art)==5760
-        Path(f"r{i:02}.prg").write_bytes(b"\x00\xa8"+art)
+        Path(f"r{i:02}.prg").write_bytes(b"\x00\xa8"+art+animation(i))
     for target in ("64","128"):
         stem="leyenda"+target
         # cc65 natively uses PETSCII. Text data and script are in our own glyph map.
@@ -120,14 +122,14 @@ def build():
         Path("game.c").write_text(re.sub(r'[^\x00-\x7f]',lambda m:'\\%03o'%encode(m[0])[0],src))
         shutil.copyfile(HERE/"vic.s","vic.s")
         shutil.copyfile(HERE/"sid.s","sid.s")
-        shutil.copyfile(HERE/"luces.h","luces.h")
+        shutil.copyfile(HERE/"luces.s","luces.s")
         extra=[]
         if target=="128":
             shutil.copyfile(HERE/"bank.s","bank.s")
             extra.append("bank.s")
         flags=["-C",HERE/"c128.cfg"] if target=="128" else ["-Wl","-D__HIMEM__=0xA800"]
-        run("cl65","-t","c"+target,"-Oirs","-Cl","-Wl","-D__STACKSIZE__=0x400",*flags,
-            "-m",stem+".map","-Ln",stem+".lbl","-o","game.prg","game.c","vic.s","sid.s",*extra)
+        run("cl65","-t","c"+target,"-Or","-Cl","-Wl","-D__STACKSIZE__=0x400",*flags,
+            "-m",stem+".map","-Ln",stem+".lbl","-o","game.prg","game.c","vic.s","sid.s","luces.s",*extra)
         print(target,Path("game.prg").stat().st_size,"bytes")
         if os.environ.get("CID_DEBUG"):
             for x in (stem+".map",stem+".lbl","game.prg"):

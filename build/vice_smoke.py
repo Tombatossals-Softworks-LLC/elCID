@@ -22,6 +22,7 @@ import re
 import shutil
 import socket
 import struct
+import sys
 import subprocess
 import tempfile
 import time
@@ -33,6 +34,9 @@ with contextlib.redirect_stdout(io.StringIO()):
     import cidspec
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "native"))
+from luces import animation
+
 PATH = [cmd.strip() for cmd in cidsim.CRITPATH if cmd.strip()]
 
 
@@ -132,6 +136,16 @@ class Monitor:
             matrix = self.memory(0xc000, 640, bank)
             if bitmap + matrix != vic:
                 raise RuntimeError(f"{name}: bitmap or colour matrix differs from scene {scene}")
+            # Each slot in RAM 1 must also restore the matching choreography.
+            script = animation(scene)
+            if self.memory(0xbe80, 128, bank) != script:
+                raise RuntimeError(f"{name}: stale sprite script for scene {scene}")
+            sprites = self.memory(0xc400, 512, bank)
+            for i in range(8):
+                rows = script[48+10*i:58+10*i]
+                shape = b"".join(bytes((row, 0, 0)) for row in rows).ljust(64, b"\0")
+                if sprites[64*i:64*i+64] != shape:
+                    raise RuntimeError(f"{name}: sprite {i} not loaded correctly")
             expected = bytearray()
             for y in range(128):
                 for cell in range((y // 8)*40, (y // 8)*40 + 40):
@@ -145,10 +159,9 @@ class Monitor:
                 # Sprites are composited by the VIC, never written in the
                 # bitmap. Require an exact RAM match even on animated frames.
                 # D015 can already be off when VICE returns the last
-                # completed frame. Also check the four hardware pointers
-                # left in the matrix tail by the animator ($c400-$c9ff).
-                pointers = self.memory(0xc3f8, 4, bank)
-                if not any(16 <= n < 40 for n in pointers) or len(diff) > 100:
+                # completed frame. Check the eight hardware slots at $c400.
+                pointers = self.memory(0xc3f8, 8, bank)
+                if not any(16 <= n < 24 for n in pointers) or len(diff) > 100:
                     y, x = divmod(diff[0], 320)
                     raise RuntimeError(f"{name}: {len(diff)} pixels differ from scene {scene}, "
                                        f"first at ({x},{y})")
@@ -207,7 +220,10 @@ def machine(c128, disk, ntsc, cart=False, sides=False):
                 "-ntsc" if ntsc else "-pal", "-warp", "-drive8type", drive,
                 "-binarymonitor", "-binarymonitoraddress", f"ip4://{host}:{port}", "-8", str(copy)]
         if cart:
-            args.extend(["-cartcrt", str(ROOT / "leyenda64.crt")])
+            # EasyFlash writeback on a clean shutdown can rewrite a CRT
+            # even when the game never programs the flash chips.
+            crt = shutil.copyfile(ROOT / "leyenda64.crt", Path(tmp) / "leyenda64.crt")
+            args.extend(["+easyflashcrtwrite", "-cartcrt", str(crt)])
         if sides:
             side_b = disk.with_name(disk.name.replace("-a.", "-b."))
             side_b = shutil.copyfile(side_b, Path(tmp) / side_b.name)
@@ -376,9 +392,22 @@ class Native:
             _, _, h, x, y = struct.unpack_from("<I4H", data)
             self.v.origin = x, (50 if h == 312 and y == 51 else y)
         self.v.capture(self.out, "title", 33)
+        self.v.keys("C")
+        self.state("title credits", 0xaf)
+        self.v.capture(self.out, "credits", 33)
+        self.v.keys("\r")
+        self.state("return from credits", 0xab)
         self.extras = set()
         self.v.keys("\r")
         self.check(self.state("first room", 0xac), 1, 0)
+        self.check(self.command("musica"), 1, 0)
+        self.v.keys("creditos\r")
+        self.check(self.state("in-game credits", 0xaf, self.seq), 1, 0)
+        self.v.capture(self.out, "ingame-credits", 1)
+        self.v.keys("\r")
+        self.check(self.state("leave credits", 0xac), 1, 0)
+        self.check(self.command("musica"), 1, 0)
+        self.check(self.command("mira"), 1, 0)
 
     def command(self, cmd, last=False):
         self.v.keys(cmd + "\r")
@@ -389,7 +418,37 @@ class Native:
         return result
 
     def room(self, room):
-        return self.v.capture(self.out, f"room{room:02}", room)
+        expected = self.v.capture(self.out, f"room{room:02}", room)
+        if room in (2, 4):
+            self.burgos(room, expected)
+        return expected
+
+    def burgos(self, room, expected):
+        # Independent of the script. Bounds are measured on the two original
+        # illustrations. Check the composited output, including the x>255 torch.
+        left, top = self.v.origin
+        seen = [set(), set()]
+        for _ in range(30):
+            self.v.tick(0.025)
+            w, _, pic = self.v.frame()
+            raw = b"".join(pic[y*w+left:y*w+left+320] for y in range(top, top+128))
+            delta = [i for i,p in enumerate(raw) if p != expected[i]]
+            if room == 2:
+                if any(not (91 <= i%320 <= 154 and 5 <= i//320 <= 19) for i in delta):
+                    raise RuntimeError("Bird outside the sky on the Burgos road")
+                if delta:
+                    seen[0].add(tuple(delta))
+            else:
+                for i in delta:
+                    if not (50 <= i//320 <= 71 and min(abs(i%320-x) for x in (49,274)) <= 3):
+                        raise RuntimeError("Burgos flame outside its bracket")
+                for j,x in enumerate((49,274)):
+                    flame = tuple(i for i in delta if i//320 >= 62 and abs(i%320-x)<=3)
+                    if not flame:
+                        raise RuntimeError(f"Unlit torch at {x}")
+                    seen[j].add(flame)
+        if len(seen[0]) < 2 or (room == 4 and len(seen[1]) < 2):
+            raise RuntimeError(f"Missing motion in room {room}")
 
     def retry(self):
         state = self.command("fuerza puerta", True)
@@ -430,6 +489,9 @@ class Native:
         if self.extras != {34, 35, 36, 37}:
             raise RuntimeError(f"Missing story scenes, saw {self.extras}")
         self.v.capture(self.out, "legend", 40)
+        self.v.keys("C")
+        self.state("ending credits", 0xaf)
+        self.v.capture(self.out, "ending-credits", 40)
         self.v.keys("\r")
         self.state("replay", 0xab)
 

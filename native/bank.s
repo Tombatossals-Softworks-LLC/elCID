@@ -1,6 +1,6 @@
 ; C128 native only. The cc65 game and its heap use RAM 0.
-; RAM 1 holds seven $1680-byte pictures, $1C00..$BC7F with half-page
-; gaps. Leave the low system area alone and keep the KERNAL mapped.
+; RAM 1 holds seven $1700-byte scenes, $1C00..$BCFF inclusive.
+; Leave the low system area alone and keep the KERNAL mapped.
 ;
 ; FETCH and STASH are the C128 KERNAL thunks in common RAM. See Mapping
 ; the Commodore 128, pp. 86-87. They restore the caller's $FF00 on each
@@ -120,22 +120,19 @@ prepare:
     bne @promote
     sty order
 @first:
-    ; Start halfway through the first indexed page. Then 22 complete
-    ; pages give exactly $1680 bytes, finishing at $BE7F inclusive.
-    lda #$80
+    ; Each slot includes the 128-byte sprite script after the picture.
+    lda #0
     sta ptr1
     sta ptr2
-    lda #$a7
+    lda #$a8
     sta ptr1+1
     lda pages,y
-    sec
-    sbc #1
     sta ptr2+1
-    ldy #$80
+    ldy #0
     rts
 advance:
     inc ptr1+1
     inc ptr2+1
     lda ptr1+1
-    cmp #$be
+    cmp #$bf
     rts

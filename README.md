@@ -16,11 +16,11 @@ Una aventura conversacional en castellano para **Commodore 64 y Commodore 128**.
 | C64 con 1541 | [Cara A](leyenda64-a.d64) · [Cara B](leyenda64-b.d64) | Arranca con A como en el C64 de arriba. |
 | C128 nativo con 1571 | [Cara A](leyenda128-a.d64) · [Cara B](leyenda128-b.d64) | Arranca con A en 40 columnas. |
 
-En GitHub abre el archivo elegido y pulsa **Download raw file**. Para jugar en VICE usa `x64sc` o `x128`. En disco, monta la imagen en la unidad 8. Con dos caras, cambia el disco cuando se te pida y pulsa **RETURN**. Con el cartucho solo necesitas un disco si vas a guardar partidas.
+En GitHub abre el archivo elegido y pulsa **Download raw file**. Para jugar en VICE usa `x64sc` o `x128`. En disco, monta la imagen en la unidad 8. Con dos caras, cambia el disco cuando se te pida y pulsa **RETURN**. Con el cartucho solo necesitas un disco si vas a guardar partidas. Para conservar el CRT original puedes arrancar con `x64sc +easyflashcrtwrite -cartcrt leyenda64.crt`.
 
 ## Primeros pasos
 
-Pulsa **RETURN** para partir o **R** para continuar una partida grabada. Escribe tus órdenes sin tildes, con N en lugar de Ñ. Prueba `LEE CARTA`, `MIRA CORNEJA` y `BAJA`. A Babieca no le hace mucha gracia que intentes montarlo a pelo.
+En la portada pulsa **RETURN** para partir, **R** para recuperar una partida o **C** para ver los créditos. Escribe tus órdenes sin tildes, con N en lugar de Ñ. Prueba `LEE CARTA`, `MIRA CORNEJA` y `BAJA`. A Babieca no le hace mucha gracia que intentes montarlo a pelo.
 
 | Orden | Acción |
 | --- | --- |
@@ -32,7 +32,8 @@ Pulsa **RETURN** para partir o **R** para continuar una partida grabada. Escribe
 | **F5** o `PISTA` | Pide una pista del lugar. |
 | **F7** o `GESTAS` | Consulta las siete gestas de honra. |
 | `DESHAZ` | Deshaz el último paso. Tras una derrota, pulsa **R** para reintentarlo. |
-| `MUSICA` | Activa o silencia el SID. |
+| `MUSICA` | Activa o silencia la música y los efectos del SID. |
+| `CREDITOS` | Abre los créditos durante la partida. Con **RETURN** vuelves al mismo lugar. |
 | `GRABA` y `RECUPERA` | Guarda o recupera una partida de la unidad 8. |
 
 **Partidas.** Usa una copia con permiso de escritura. El archivo `GESTA` conserva una partida por disco y se reemplaza al guardar. Con dos caras, recupera en la misma cara donde grabaste. Con EasyFlash sirve un disco de datos en blanco. Las partidas de Leyenda y de la edición clásica funcionan por separado.
@@ -53,6 +54,16 @@ Recorre 32 lugares desde Vivar hasta el palenque de Carrión. En las campañas i
 [Las 107 órdenes de la ruta de 7/7](WALKTHROUGH.txt) · [Galería de las 40 ilustraciones](docs/laminas.png) · [Última estrofa](docs/legend.png)
 
 </details>
+
+## El sonido del camino
+
+Escucha cómo cambia el cantar al dejar Castilla. En Cardeña, una segunda cuerda responde a la melodía sobre el bordón. En la frontera suena el tambor. Al llegar a Levante, la música sigue el agua de las acequias. Prueba `CANTA` o `BAILA` y escucha también los cascos de Babieca, el cierre de las arcas y las monedas de Raquel e Vidas.
+
+![Camino de Burgos](docs/room02.png) ![Créditos](docs/credits.png)
+
+**Tombatossals Softworks LLC**
+
+Hecho por David Abellán, Ignacio Pineda y Pablo Huguet.
 
 ## Edición clásica
 
