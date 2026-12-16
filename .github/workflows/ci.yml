@@ -1,8 +1,6 @@
 name: CI
 
-# The whole build is Python 3 plus two tools out of the `vice` package (petcat
-# tokenises the BASIC, c1541 writes the .d64s).  No pip dependencies at all, so
-# there is nothing to pin and nothing to cache.
+# BASIC uses Python and VICE. Leyenda also needs the cc65 toolchain.
 on:
   push:
     branches: [main]
@@ -46,6 +44,33 @@ jobs:
             exit 1
           fi
 
+  native:
+    name: Leyenda (C64, C128 and EasyFlash)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/checkout@v5
+        with:
+          repository: cc65/cc65
+          ref: 02647328e9d19ca765c3b209f619b0320335f2f0
+          path: .local/cc65
+          persist-credentials: false
+      - name: Build the pinned toolchain and install c1541
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends vice
+          make -C .local/cc65 -j2 > "$RUNNER_TEMP/cc65.log"
+          echo "$GITHUB_WORKSPACE/.local/cc65/bin" >> "$GITHUB_PATH"
+          echo "CC65_HOME=$GITHUB_WORKSPACE/.local/cc65" >> "$GITHUB_ENV"
+      - name: Compile both engines and verify all seven images
+        run: |
+          python3 native/build.py
+          git diff --exit-code -- 'leyenda*.d64' 'leyenda*.d81' 'leyenda64.crt'
+
   playtest-deep:
     name: deep playtest (nightly / manual)
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
@@ -56,7 +81,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      # Depth 3 fires all 82 rules (47 467 states, ~135 s) and the monkey runs
+      # Depth 3 exercises all 91 rules and the monkey runs
       # 5 000 sessions.  Too slow to sit on every push, cheap once a week.
       - name: play it properly
         run: python3 build/playtest.py --deep

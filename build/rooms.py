@@ -1195,16 +1195,17 @@ def _anim_code(a, tab_addr):
     a.br(0xF0, "adone")
     a.db(0xA9, 0x00)                                     # col 0
     a.jsr("addr")
-    a.db(0xA5, 0xFC, 0x85, 0xF9)                         # phase = tick
+    # Row is dead after addr. Reuse $FA so we leave the C128 bell flag ($F9) alone.
+    a.db(0xA5, 0xFC, 0x85, 0xFA)                         # phase = tick
     a.db(0xA0, 0x00)                                     # LDY #0
     a.l("wl")
-    a.db(0xA5, 0xF9, 0x29, 0x01)
+    a.db(0xA5, 0xFA, 0x29, 0x01)
     a.br(0xD0, "w32")
     a.db(0xA9, 0x40)                                     # HL (64)
     a.br(0xD0, "ws")
     a.l("w32"); a.db(0xA9, 0x20)                         # space
     a.l("ws"); a.db(0x91, 0xFD)                          # STA (dst),Y
-    a.db(0xE6, 0xF9)
+    a.db(0xE6, 0xFA)
     a.db(0x98, 0x18, 0x69, 0x04, 0xA8)                   # Y += 4
     a.db(0xC0, 0x28)
     a.br(0x90, "wl")
@@ -1239,10 +1240,15 @@ def ml128():
     """C128 RLE blitter, one SYS per room. IN: $FB = room number (1..32).
     Banks to $3E (all bank-0 RAM + I/O), looks the room's stream up in the
     offset table at ART128, expands 400 screen codes to $0400, then expands
-    200 packed colour bytes as 400 nibbles to $D800, restores bank 15.
-    NMI-safe via the RAM RTI stub. ZP $F5-$FA used transiently under SEI."""
+    200 packed colour bytes as 400 nibbles to $D800, restores the caller's bank.
+    NMI-safe via the RAM RTI stub. Preserve C128 screen editor flags $F5-$F9."""
     a = Asm(ML128)
-    a.db(0x78, 0xA9, 0x3E, 0x8D, 0x00, 0xFF)            # SEI; bank $3E
+    a.db(0x08, 0x78, 0xAD, 0x00, 0xFF, 0x48)            # PHP; SEI; save MMU
+    a.db(0xA9, 0x3E, 0x8D, 0x00, 0xFF)                  # bank $3E
+    a.db(0xA2, 0x04)                                    # LDX #4
+    a.l("save_flags")
+    a.db(0xB5, 0xF5, 0x48, 0xCA)                        # LDA $F5,X; PHA; DEX
+    a.br(0x10, "save_flags")                            # BPL
     a.db(0xA5, 0xFB, 0x38, 0xE9, 0x01, 0x0A, 0xA8)      # Y=(rm-1)*2
     a.db(0xB9, ART128 & 255, ART128 >> 8, 0x85, 0xF7)   # stream lo
     a.db(0xC8, 0xB9, ART128 & 255, ART128 >> 8, 0x85, 0xF8)  # stream hi
@@ -1267,7 +1273,11 @@ def ml128():
     a.jsr("incd")
     a.db(0xC6, 0xF5); a.br(0xD0, "c1")
     a.db(0xA5, 0xF9); a.br(0xD0, "crun")
-    a.db(0xA9, 0x00, 0x8D, 0x00, 0xFF, 0x58, 0x60)       # bank 15; CLI; RTS
+    a.db(0xA2, 0x00)                                    # LDX #0
+    a.l("restore_flags")
+    a.db(0x68, 0x95, 0xF5, 0xE8, 0xE0, 0x05)            # PLA; STA $F5,X; INX; CPX #5
+    a.br(0xD0, "restore_flags")
+    a.db(0x68, 0x8D, 0x00, 0xFF, 0x28, 0x60)            # restore MMU; PLP; RTS
     a.l("pair")                                          # read (len,val), rem -= len
     a.db(0xA0, 0x00, 0xB1, 0xF7, 0x85, 0xF5)             # len
     a.db(0xC8, 0xB1, 0xF7, 0x85, 0xF6)                   # val

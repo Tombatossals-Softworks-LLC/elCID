@@ -46,7 +46,7 @@ def main():
     work = tempfile.mkdtemp(prefix="elcid64_")
     try:
         import rooms
-        run("python3", os.path.join(HERE, "build_bas.py"), "--c64disk", cwd=HERE)
+        run(sys.executable, os.path.join(HERE, "build_bas.py"), "--c64disk", cwd=HERE)
         game = os.path.join(work, "elcid")
         run("petcat", "-w2", "-o", game, "--", os.path.join(ELCID, "elcid-c64d.bas"))
         assert_line_lengths(game)

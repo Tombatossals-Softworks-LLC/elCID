@@ -70,7 +70,7 @@ for raw in open(BAS):
     if m: NOTAKE={int(x) for x in re.findall(r'ob=(\d+)', m.group(1))}
 assert NOTAKE, "could not read the non-takeable items back from line 623"
 # line 16: rules ru%(0..nu-1, 0..7)  (emitted stable-sorted by room)
-# columns: 0 room 1 verb 2 object 3 needed flags (packed base 32)
+# columns: 0 room 1 verb 2 object 3 needed flags (packed base 64)
 #          4 forbidden flag + set flag (packed) 5 items given (packed)
 #          6 item taken + item required (packed) 7 kind
 RW=8
@@ -102,6 +102,16 @@ while True:
     if t[0]=='s' and t[1]=='*': break
     w=t[1]; cd=rdn(); no[w]=cd
 
+# Parse the guarded exits from the BASIC, without consulting cidspec.
+gates = {}
+for raw in open(BAS):
+    m = re.match(r'^(?:67[0-9]|68[01]) if rm=(\d+) and dr=(\d+) then if (.*?) then (.*)$', raw.strip())
+    if not m: continue
+    room, dr, guard, action = m.groups()
+    flags = [int(f) for f in re.findall(r'fl%\((\d+)\)=0', guard)]
+    item = re.search(r'il%\((\d+)\)<>-1', guard)
+    gates[int(room), int(dr)] = flags, int(item[1]) if item else 0, 'gw=2' in action
+
 # ---- engine state ----
 class B:
     def __init__(self):
@@ -116,28 +126,29 @@ class B:
         return 0
     def do(self,cmd):
         if self.gw: return
-        c=cmd.strip()
-        parts=c.split(' ',1)
-        w1=parts[0]
-        rest=parts[1] if len(parts)>1 else ''
-        w2=rest.split(' ',1)[0] if rest else ''
+        parts=cmd.split()
+        w1=parts[0] if parts else ''
+        j=1
+        while j < len(parts) and parts[j] in ("el","la","los","las","a","al","con","un","una","de","del"):
+            j+=1
+        w2=parts[j] if j < len(parts) else ""
         va=vb.get(w1,0); ob=no.get(w2,0)
         dv=self.dirof(w1)
         if va==5: dv=self.dirof(w2)
         # rule interpreter (700).  The needed-flag and give columns are packed
-        # base 32 exactly as BASIC lines 704-706 and 710 unpack them.
+        # in base 64 and base 32, respectively, as on BASIC lines 704-710.
         fl=self.fl; il=self.il
         for ri,row in BYROOM.get(self.rm,()):
             if row[1]!=va: continue
             if row[2]!=0 and row[2]!=ob: continue
             t=row[3]; ok=True
             while t:
-                if fl[t & 31]==0: ok=False; break
-                t = t>>5 if t>31 else 0
+                if fl[t & 63]==0: ok=False; break
+                t >>= 6
             if not ok: continue
-            if row[4] & 31 and fl[row[4] & 31]==1: continue
+            if row[4] & 63 and fl[row[4] & 63]==1: continue
             if row[6]>>5 and il.get(row[6]>>5)!=-1: continue
-            if row[4]>>5: fl[row[4]>>5]=1
+            if row[4]>>6: fl[row[4]>>6]=1
             t=row[5]
             if t>0:
                 il[t & 31]=-1
@@ -147,15 +158,16 @@ class B:
             if row[7]==1: self.gw=2
             elif row[7]==2: self.gw=1
             return
-        # movement (680) with gates
+        # movement (670) with gates
         if dv>0:
             dr=dv
-            if self.rm==11 and dr==3:
-                if self.fl[5]==0 or self.il.get(5)!=-1:
-                    self.last='GATE_DUERO'; self.gw=2; return
-            if self.rm==17 and dr==3:
-                if self.fl[10]==0:
-                    self.last='GATE_LEVANTE'; return
+            gate=gates.get((self.rm,dr))
+            if gate:
+                flags,item,lose=gate
+                if any(not self.fl[f] for f in flags) or (item and self.il.get(item)!=-1):
+                    self.last='GATE_%d'%self.rm
+                    if lose: self.gw=2
+                    return
             nx=ex.get((self.rm,dr),0)
             if nx==0: self.last='no puedes ir por ahi.'; return
             self.rm=nx; self.last='->%d'%nx; return
@@ -200,30 +212,18 @@ def runB(cmds):
     return g
 tests={
  'forzar puerta': "baja|monta babieca|sube|este|este|fuerza puerta".split('|'),
- 'cruzar duero sin babieca': "este|este|coge ensena|este|sur|este|sur|este".split('|'),
+ 'cruzar duero sin babieca': C.DUERO_FOOT,
  'abrir arcas selladas': "este|este|este|mira antolinez|sur|coge arena|oeste|llena arcas|sella arcas|abre arcas".split('|'),
  'abrir arcas vacias': "este|este|este|mira antolinez|sur|coge arena|oeste|abre arcas".split('|'),
 }
 for n,c in tests.items():
     g=runB(c)
     print(' %-26s gw=%d last=%s'%(n,g.gw,g.last))
-# beber pozo: set up r19
-g=B(); 
-for f in [1,2,3,4,5,6,7,8,9,10]: g.fl[f]=1
-g.il[5]=-1; g.rm=19
-g.do('bebe pozo')
-print(' beber pozo sin purgar      gw=%d last=%s'%(g.gw,g.last))
-# vence bucar sin tizona -> lose (rule 42)
-g=B()
-for f in [1,2,3,4,5,6,7,8,9,10,11,12,13,14]: g.fl[f]=1
-g.rm=26
-g.do('vence bucar')
-print(' vence bucar sin tizona     gw=%d last=%s'%(g.gw,g.last))
-# carga a pie en r16 sin babieca -> lose (rule 25, forbid 5)
-g=B(); g.rm=16
-g.do('asalta')
-print(' asalta r16 sin babieca     gw=%d last=%s'%(g.gw,g.last))
-# reta sin espadas r29 -> lose (rule 53)
-g=B(); g.rm=29
-g.do('reta infantes')
-print(' reta sin espadas r29       gw=%d last=%s'%(g.gw,g.last))
+for name, path in {
+    "beber pozo sin purgar": C.until("echa reliquia") + ["bebe pozo"],
+    "vence bucar sin tizona": C.until("cine tizona") + ["vence bucar"],
+    "reta sin espadas": C.until("exige espadas") + ["reta infantes"],
+}.items():
+    g=runB(path)
+    print(' %-26s gw=%d last=%s'%(name,g.gw,g.last))
+    assert g.gw == 2, name

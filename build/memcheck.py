@@ -15,7 +15,7 @@ CBM BASIC storage (both v2.0 and v7.0):
 
 usage:  python3 memcheck.py [file.bas ...] [--min-heap 400]
 """
-import re, subprocess, sys, os, shutil
+import re, subprocess, sys, os, shutil, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -75,11 +75,13 @@ def analyse(path, min_heap=0):
     # tokenised program size: petcat is the authority, else a pessimistic guess
     prg = None
     if shutil.which("petcat"):
-        tmp = os.path.join(os.environ.get("TMPDIR", "/tmp"), "memcheck.prg")
-        subprocess.run(["petcat", "-w2", "-o", tmp, "--", path],
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
-        prg = os.path.getsize(tmp) - 2          # minus the load address
-        os.unlink(tmp)
+        # Match the disk builders. BASIC 7.0 has additional two-byte tokens.
+        dialect = "-w70" if machine == "c128" else "-w2"
+        with tempfile.TemporaryDirectory(prefix="elcid_mem_") as work:
+            tmp = os.path.join(work, "memcheck.prg")
+            subprocess.run(["petcat", dialect, "-o", tmp, "--", path],
+                           stdout=subprocess.DEVNULL, check=True)
+            prg = os.path.getsize(tmp) - 2      # minus the load address
     else:
         prg = sum(len(b) + 5 for b in T.values())
         print("  (petcat not found -- program size is an estimate)")

@@ -1,0 +1,377 @@
+{
+  "title": "El Cid Campeador · Edición Leyenda",
+  "publisher": "Tombatossals Softworks LLC",
+  "authors": [
+    "David Abellán",
+    "Ignacio Pineda",
+    "Pablo Huguet"
+  ],
+  "language": "es",
+  "platforms": [
+    "Commodore 64",
+    "Commodore 128"
+  ],
+  "screenshot": {
+    "width": 320,
+    "height": 200,
+    "source": "C64 PAL"
+  },
+  "art": {
+    "width": 320,
+    "height": 128,
+    "source": "VIC-II"
+  },
+  "video": {
+    "src": "el-cid-burgos.mp4",
+    "poster": "capturas/33-portada.png",
+    "chapters": "capitulos.vtt",
+    "width": 1280,
+    "height": 800,
+    "duration": 48.68,
+    "title": "De Vivar a Burgos"
+  },
+  "audio": {
+    "src": "portada.mp3",
+    "title": "Tema de portada",
+    "chip": "MOS 6581"
+  },
+  "highlights": [
+    33,
+    1,
+    2,
+    4,
+    7,
+    8,
+    9,
+    11
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "title": "Vivar, solar del Cid",
+      "alt": "Rodrigo observa el amanecer desde una ventana de Vivar junto a una corneja.",
+      "spoiler": false,
+      "screenshot": "capturas/01-vivar.png",
+      "art": "ilustraciones/01-vivar.png"
+    },
+    {
+      "id": 2,
+      "title": "Camino de Burgos",
+      "alt": "El Cid cabalga hacia la ciudad amurallada de Burgos. Dos aves cruzan el cielo.",
+      "spoiler": false,
+      "screenshot": "capturas/02-camino-de-burgos.png",
+      "art": "ilustraciones/02-camino-de-burgos.png"
+    },
+    {
+      "id": 3,
+      "title": "Establos de Vivar",
+      "alt": "Un rayo de luz ilumina a Babieca y la silla en los establos de Vivar.",
+      "spoiler": false,
+      "screenshot": "capturas/03-babieca.png",
+      "art": "ilustraciones/03-babieca.png"
+    },
+    {
+      "id": 4,
+      "title": "Puerta de Burgos",
+      "alt": "Una niña recibe al Cid ante el portón cerrado de Burgos, entre dos antorchas.",
+      "spoiler": false,
+      "screenshot": "capturas/04-puerta-de-burgos.png",
+      "art": "ilustraciones/04-puerta-de-burgos.png"
+    },
+    {
+      "id": 5,
+      "title": "Plaza de Burgos",
+      "alt": "Martín Antolínez ofrece pan al Cid en la plaza del mercado.",
+      "spoiler": false,
+      "screenshot": "capturas/05-plaza-de-burgos.png",
+      "art": "ilustraciones/05-plaza-de-burgos.png"
+    },
+    {
+      "id": 6,
+      "title": "Casa de Raquel e Vidas",
+      "alt": "Raquel e Vidas examinan las dos arcas a la luz de una vela.",
+      "spoiler": false,
+      "screenshot": "capturas/06-raquel-e-vidas.png",
+      "art": "ilustraciones/06-raquel-e-vidas.png"
+    },
+    {
+      "id": 7,
+      "title": "Glera del Arlanzón",
+      "alt": "La luna se refleja en el Arlanzón junto al puente de piedra y el sauce.",
+      "spoiler": false,
+      "screenshot": "capturas/07-arlanzon.png",
+      "art": "ilustraciones/07-arlanzon.png"
+    },
+    {
+      "id": 8,
+      "title": "San Pedro de Cardeña",
+      "alt": "Rodrigo y Jimena se abrazan a las puertas de San Pedro de Cardeña.",
+      "spoiler": false,
+      "screenshot": "capturas/08-cardena.png",
+      "art": "ilustraciones/08-cardena.png"
+    },
+    {
+      "id": 9,
+      "title": "Capilla de Cardeña",
+      "alt": "Jimena reza ante un crucifijo y un altar iluminado por velas.",
+      "spoiler": false,
+      "screenshot": "capturas/09-capilla.png",
+      "art": "ilustraciones/09-capilla.png"
+    },
+    {
+      "id": 10,
+      "title": "Bodega de Cardeña",
+      "alt": "Un farol ilumina tinajas y cestas de provisiones bajo los arcos de la bodega.",
+      "spoiler": false,
+      "screenshot": "capturas/10-bodega.png",
+      "art": "ilustraciones/10-bodega.png"
+    },
+    {
+      "id": 11,
+      "title": "Vado del Duero",
+      "alt": "El Cid contempla desde su montura el vado del Duero bajo la luna.",
+      "spoiler": false,
+      "screenshot": "capturas/11-duero.png",
+      "art": "ilustraciones/11-duero.png"
+    },
+    {
+      "id": 12,
+      "title": "Tierras de frontera",
+      "alt": "Varias torres vigilan la llanura mientras dos aves planean sobre la frontera.",
+      "spoiler": true,
+      "screenshot": "spoilers/capturas/12-frontera.png",
+      "art": "spoilers/ilustraciones/12-frontera.png"
+    },
+    {
+      "id": 13,
+      "title": "Castejón de Henares",
+      "alt": "Un caballero observa la entrada de un carro al mercado de Castejón.",
+      "spoiler": true,
+      "screenshot": "spoilers/capturas/13-castejon.png",
+      "art": "spoilers/ilustraciones/13-castejon.png"
+    },
+    {
+      "id": 14,
+      "title": "Botín de Castejón",
+      "alt": "Un arcón y varios objetos valiosos reposan bajo las arcadas de un patio.",
+      "spoiler": true,
+      "screenshot": "spoilers/capturas/14-botin.png",
+      "art": "spoilers/ilustraciones/14-botin.png"
+    },
+    {
+      "id": 15,
+      "title": "Alcocer, junto al Jalón",
+      "alt": "Una enseña ondea frente a las murallas de Alcocer al atardecer.",
+      "spoiler": true,
+      "screenshot": "spoilers/capturas/15-alcocer.png",
+      "art": "spoilers/ilustraciones/15-alcocer.png"
+    },
+    {
+      "id": 16,
+      "title": "Campo de Fariz y Galve",
+      "alt": "Un jinete de capa verde avanza entre dos filas de caballeros.",
+      "spoiler": true,
+      "screenshot": "spoilers/capturas/16-fariz-y-galve.png",
+      "art": "spoilers/ilustraciones/16-fariz-y-galve.png"
+    },
+    {
+      "id": 17,
+      "title": "Pinar de Tévar",
+      "alt": "Una mano ofrece una copa al conde de Barcelona bajo los pinos.",
+      "spoiler": true,
+      "screenshot": "spoilers/capturas/17-tevar.png",
+      "art": "spoilers/ilustraciones/17-tevar.png"
+    },
+    {
+      "id": 18,
+      "title": "Senda de Levante",
+      "alt": "Un camino entre naranjos desciende hasta el mar.",
+      "spoiler": true,
+      "screenshot": "spoilers/capturas/18-levante.png",
+      "art": "spoilers/ilustraciones/18-levante.png"
+    },
+    {
+      "id": 19,
+      "title": "Huerta de Valencia",
+      "alt": "Una cidra madura junto al pozo de mármol de la huerta.",
+      "spoiler": true,
+      "screenshot": "spoilers/capturas/19-huerta.png",
+      "art": "spoilers/ilustraciones/19-huerta.png"
+    },
+    {
+      "id": 20,
+      "title": "Murallas de Valencia",
+      "alt": "La hueste del Cid contempla las torres blancas de Valencia junto al mar.",
+      "spoiler": true,
+      "screenshot": "spoilers/capturas/20-valencia.png",
+      "art": "spoilers/ilustraciones/20-valencia.png"
+    },
+    {
+      "id": 21,
+      "title": "El real del Cid",
+      "alt": "Un mensajero levanta un documento con sello rojo en el campamento.",
+      "spoiler": true,
+      "screenshot": "spoilers/capturas/21-real.png",
+      "art": "spoilers/ilustraciones/21-real.png"
+    },
+    {
+      "id": 22,
+      "title": "Alcázar de Valencia",
+      "alt": "Un león mira a través de los barrotes junto al patio del alcázar.",
+      "spoiler": true,
+      "screenshot": "spoilers/capturas/22-alcazar.png",
+      "art": "spoilers/ilustraciones/22-alcazar.png"
+    },
+    {
+      "id": 23,
+      "title": "Playa de Valencia",
+      "alt": "Desde la orilla se distinguen las velas de la flota de Búcar.",
+      "spoiler": true,
+      "screenshot": "spoilers/capturas/23-playa.png",
+      "art": "spoilers/ilustraciones/23-playa.png"
+    },
+    {
+      "id": 24,
+      "title": "Cámara de Elvira y Sol",
+      "alt": "Elvira y Sol conversan junto a los arcos del alcázar.",
+      "spoiler": true,
+      "screenshot": "spoilers/capturas/24-elvira-y-sol.png",
+      "art": "spoilers/ilustraciones/24-elvira-y-sol.png"
+    },
+    {
+      "id": 25,
+      "title": "Tesoro del alcázar",
+      "alt": "Un arcón abierto y varios candelabros flanquean una espada en la cámara del tesoro.",
+      "spoiler": true,
+      "screenshot": "spoilers/capturas/25-tesoro.png",
+      "art": "spoilers/ilustraciones/25-tesoro.png"
+    },
+    {
+      "id": 26,
+      "title": "El desafío de Búcar",
+      "alt": "Búcar, con turbante blanco, se alza ante su campamento a orillas del mar.",
+      "spoiler": true,
+      "screenshot": "spoilers/capturas/26-bucar.png",
+      "art": "spoilers/ilustraciones/26-bucar.png"
+    },
+    {
+      "id": 27,
+      "title": "Vega del Tajo",
+      "alt": "Rodrigo se inclina ante el rey en la vega del Tajo.",
+      "spoiler": true,
+      "screenshot": "spoilers/capturas/27-tajo.png",
+      "art": "spoilers/ilustraciones/27-tajo.png"
+    },
+    {
+      "id": 28,
+      "title": "Robledo de Corpes",
+      "alt": "Un jirón rojo cuelga de un roble en el bosque de Corpes.",
+      "spoiler": true,
+      "screenshot": "spoilers/capturas/28-robledo.png",
+      "art": "spoilers/ilustraciones/28-robledo.png"
+    },
+    {
+      "id": 29,
+      "title": "Cortes de Toledo",
+      "alt": "Alfonso preside las Cortes de Toledo desde su trono.",
+      "spoiler": true,
+      "screenshot": "spoilers/capturas/29-toledo.png",
+      "art": "spoilers/ilustraciones/29-toledo.png"
+    },
+    {
+      "id": 30,
+      "title": "Fuente de Corpes",
+      "alt": "Un caballero encuentra a Elvira y Sol junto a la fuente a la luz de la luna.",
+      "spoiler": true,
+      "screenshot": "spoilers/capturas/30-fuente.png",
+      "art": "spoilers/ilustraciones/30-fuente.png"
+    },
+    {
+      "id": 31,
+      "title": "Palenque de Carrión",
+      "alt": "Dos jinetes se enfrentan en el palenque bajo los pendones de Carrión.",
+      "spoiler": true,
+      "screenshot": "spoilers/capturas/31-palenque.png",
+      "art": "spoilers/ilustraciones/31-palenque.png"
+    },
+    {
+      "id": 32,
+      "title": "Triunfo del Campeador",
+      "alt": "Rodrigo y su familia contemplan Valencia desde una terraza.",
+      "spoiler": true,
+      "screenshot": "spoilers/capturas/32-triunfo.png",
+      "art": "spoilers/ilustraciones/32-triunfo.png"
+    },
+    {
+      "id": 33,
+      "title": "Portada",
+      "alt": "Perfil del Cid con capa roja frente a una fortaleza al atardecer.",
+      "spoiler": false,
+      "screenshot": "capturas/33-portada.png",
+      "art": "ilustraciones/33-portada.png"
+    },
+    {
+      "id": 34,
+      "title": "El sueño del Cid",
+      "alt": "El ángel Gabriel aparece sobre Rodrigo mientras duerme junto al Duero.",
+      "spoiler": true,
+      "screenshot": "spoilers/capturas/34-gabriel.png",
+      "art": "spoilers/ilustraciones/34-gabriel.png"
+    },
+    {
+      "id": 35,
+      "title": "El león de Valencia",
+      "alt": "El Cid acerca la mano a la melena del león del alcázar.",
+      "spoiler": true,
+      "screenshot": "spoilers/capturas/35-leon.png",
+      "art": "spoilers/ilustraciones/35-leon.png"
+    },
+    {
+      "id": 36,
+      "title": "La conquista de Valencia",
+      "alt": "El estandarte del Cid ondea frente a la ciudad y el Mediterráneo.",
+      "spoiler": true,
+      "screenshot": "spoilers/capturas/36-conquista.png",
+      "art": "spoilers/ilustraciones/36-conquista.png"
+    },
+    {
+      "id": 37,
+      "title": "Las bodas",
+      "alt": "Dos parejas se reúnen en torno a un candelabro para celebrar las bodas.",
+      "spoiler": true,
+      "screenshot": "spoilers/capturas/37-bodas.png",
+      "art": "spoilers/ilustraciones/37-bodas.png"
+    },
+    {
+      "id": 38,
+      "title": "Fin del destierro",
+      "alt": "La capa y el yelmo de Rodrigo yacen bajo la lluvia.",
+      "spoiler": true,
+      "screenshot": "spoilers/capturas/38-derrota.png",
+      "art": "spoilers/ilustraciones/38-derrota.png"
+    },
+    {
+      "id": 39,
+      "title": "Victoria del Campeador",
+      "alt": "El Cid recorre Valencia a caballo entre la multitud.",
+      "spoiler": true,
+      "screenshot": "spoilers/capturas/39-victoria.png",
+      "art": "spoilers/ilustraciones/39-victoria.png"
+    },
+    {
+      "id": 40,
+      "title": "Leyenda del Campeador",
+      "alt": "Rodrigo y su familia se reúnen bajo las vidrieras de la corte.",
+      "spoiler": true,
+      "screenshot": "spoilers/capturas/40-leyenda.png",
+      "art": "spoilers/ilustraciones/40-leyenda.png"
+    },
+    {
+      "id": 41,
+      "title": "Créditos",
+      "alt": "Créditos de Tombatossals Softworks LLC con los nombres de David Abellán, Ignacio Pineda y Pablo Huguet.",
+      "spoiler": false,
+      "screenshot": "capturas/41-creditos.png"
+    }
+  ]
+}
