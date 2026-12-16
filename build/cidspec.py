@@ -18,7 +18,7 @@ vset(6,"abre","abrir","destapa")
 vset(8,"da","entrega","ofrece","dar","paga")
 vset(9,"usa","usar","emplea")
 vset(11,"mete","meter","pon","poner","introduce")
-vset(12,"ayuda","help")
+vset(12,"ayuda","help","pista")
 # specials
 vset(20,"lee","leer")
 vset(21,"monta","cabalgar","ensilla","montar")
@@ -67,28 +67,28 @@ ITEMS = {
  5:("ensena",["pendon","bandera","sena"],4,1,"tu ensena verde, la que jamas fue vencida en campo."),
  6:("pan",["hogaza"],5,1,"la hogaza que te fio antolinez cuando burgos te cerro la puerta."),
  7:("vino",["odre"],5,1,"un odre del buen vino de castilla, para el largo camino."),
- 8:("arcas",["arcas","cofres","cajas"],6,0,"dos arcas de roble, herradas y vacias. el ardid las llenara."),
- 9:("arena",["arena","tierra"],7,1,"arena fina y humeda de la glera del arlanzon."),
+ 8:("arcas",["arcas","cofres","cajas"],6,0,"dos arcas de roble. tras el sello, abrirlas seria tu ruina."),
+ 9:("arena",["arena","tierra"],7,1,"arena del arlanzon. pesa como el oro."),
  10:("tienda",["tienda","jaima"],7,0,"tu tienda de campanna, que ha visto cien fronteras."),
- 11:("reliquia",["reliquia","hueso"],0,1,"reliquia de san pedro, santa y secreta. purifica las aguas danadas."),
+ 11:("reliquia",["reliquia","hueso"],0,1,"reliquia de san pedro. purifica las aguas."),
  12:("vianda",["comida","provision"],10,1,"vianda y grano para la hueste, que ha de comer antes del cerco."),
- 13:("cuerda",["soga","maroma"],10,1,"recia cuerda de cannamo. buena para escalar un muro."),
+ 13:("cuerda",["soga","maroma"],10,1,"cuerda de canamo. sirve para escalar un muro."),
  14:("oro",["cofre","marcos","dinero","seiscientos"],0,1,"seiscientos marcos en un cofre, prestados sobre las arcas."),
  15:("botin",["botin","despojos"],14,1,"rico botin de castejon: oro, panos y armas moras."),
- 16:("parias",["parias","tributo"],0,1,"las parias para el rey alfonso, presente que ablanda su ira."),
+ 16:("parias",["parias","tributo"],0,1,"las parias para el rey alfonso."),
  17:("colada",["colada"],0,1,"colada, ganada al conde de barcelona en el pinar de tevar."),
  18:("aval",["salvoconducto","salvo"],0,1,"el salvoconducto del rey para traer a los tuyos a valencia."),
  19:("cidra",["cidra","fruta","limon"],19,1,"una cidra amarga. su zumo purga el agua emponzonada."),
  20:("gala",["bodas","boda"],24,1,"el manto de bodas, todo de oro, para elvira y sol."),
  21:("tizona",["tizona","espada"],25,1,"tizona, que vale mas que mil marcos de oro. su hoja arroja lumbre."),
- 22:("alfanje",["cimitarra2","despojo"],0,1,"rico alfanje, despojo de fariz en el campo de alcocer."),
+ 22:("alfanje",["despojo"],0,1,"rico alfanje, despojo de fariz en el campo de alcocer."),
  23:("cimitarra",["dones","presente"],0,1,"la cimitarra del rey bucar, don digno de un rey."),
  24:("pabellon",["seda"],0,1,"el pabellon de bucar, de oro y seda, tomado en la playa."),
  25:("jirones",["jiron","roto"],28,1,"el manto roto en corpes: prueba de la afrenta de los infantes."),
- 26:("cinchas",["cinchas","correas"],28,1,"las cinchas con que azotaron a tus hijas. la afrenta clama."),
+ 26:("cinchas",["cinchas","correas"],28,1,"las cinchas de los infantes. llevalas a las cortes."),
  27:("agua",["agua"],30,1,"agua de la fuente del robledo, para volver en si a tus hijas."),
  28:("corona",["corona"],0,1,"corona de navarra: tus hijas seran reinas."),
- 29:("moneda",["moneda"],0,1,"moneda de oro visigoda, hallada en la arena. guino a los godos."),
+ 29:("moneda",["moneda"],0,1,"un rey godo en el anverso. su nombre se ha borrado."),
  30:("joya",["votiva"],0,1,"corona votiva visigoda, de oro y esmeraldas. tesoro secreto."),
 }
 NI = max(ITEMS)
@@ -121,6 +121,10 @@ sset(120,"leon","fiera","melena","jaula")
 sset(121,"moros","cautivos","labradores","aldea")  # senda a levante (r18)
 sset(122,"flota","velas","naves","armada")          # playa, flota de bucar (r23)
 
+sset(123,"hijas","elvira","sol")
+sset(124,"espadas")
+sset(125,"bucar")
+
 # ----- room descriptions (tight, '/'-separated lines, no accents) -----
 # (name, desc, exits dict, start items list, scene-key)
 import json, os
@@ -129,39 +133,77 @@ with open(os.path.join(_HERE, "canon.json")) as _f:
     RM = json.load(_f)["rooms"]
 DESC = {}
 def setdesc(rid, d): DESC[rid]=d
-# terse 2-line descriptions
-setdesc(1,"tu casa, vacia, el hogar frio./una corneja: mal aguero. partes.")
-setdesc(2,"camino a burgos. las gentes lloran:/dios, que buen vassallo!")
-setdesc(3,"cuadra umbria. en el pesebre,/babieca, tu bayo de mil batallas.")
-setdesc(4,"burgos cerrada so pena de los ojos./tu ensena ondea. sale una nina./quien la fuerce pierde la honra.")
-setdesc(5,"la plaza, hostil. solo antolinez/se acerca con pan y un ardid.")
-setdesc(6,"raquel e vidas cuentan oro./dos arcas de roble, vacias, esperan.")
-setdesc(7,"el arenal del arlanzon. arena fina/en monton: buen lugar de ardid.")
-setdesc(8,"san pedro de cardena. el abad./aqui dejas a jimena y a tus hijas.")
-setdesc(9,"capilla en penumbra. jimena ora/ante un cristo de marfil. cirios.")
-setdesc(10,"bodega bajo el monasterio. tinajas,/grano y herramientas. frescor.")
-setdesc(11,"el ancho duero, raya del reino./mas alla, tierra de moros./sin bayo ni ensena no pases al este.")
-setdesc(12,"paramo de frontera. atalayas moras/en los cerros. caminos al sol.")
-setdesc(13,"castejon duerme al alba. sus puertas/se abriran al mercado. minaya espera.")
-setdesc(14,"castejon es tuya. oro, panos, armas./en el corral piafan corceles moros.")
-setdesc(15,"alcocer, fuerte villa amurallada./el asalto frontal seria locura.")
-setdesc(16,"campo abierto. fariz y galve forman./tres mil contra tus seiscientos.")
-setdesc(17,"el pinar de tevar. el conde berenguer/te cerca, soberbio. habra lid.")
-setdesc(18,"senda a levante. huele a azahar/y a mar. labradores moros huyen./valencia te aguarda.")
-setdesc(19,"la huerta, vergel de palmas. un pozo/de marmol. dicen que el agua es mala.")
-setdesc(20,"las murallas de valencia, altas/y blancas. un cerco las rinde.")
-setdesc(21,"el real del cid, mar de tiendas./minaya vuelve con nuevas del rey./la hueste aguarda vianda.")
-setdesc(22,"el alcazar, ya tuyo./del mirador se ve la mar./un leon dormita en su jaula.")
-setdesc(23,"la playa. velas en el horizonte:/la flota de bucar viene a vengarse.")
-setdesc(24,"camara de elvira y sol. arcas y/un manto de bodas de oro. risas.")
-setdesc(25,"el tesoro del alcazar. arcas, un/atril, y en la pared: tizona!")
-setdesc(26,"playa erizada de tiendas moras./bucar te reta. jeronimo pide lid./sin espada cennida no hay victoria.")
-setdesc(27,"la vega del tajo. el rey alfonso/te perdona y pide a tus hijas.")
-setdesc(28,"el robledo de corpes, oscuro./afrentaron a tus hijas, jirones.")
-setdesc(29,"cortes de toledo. el rey preside./alli, palidos, los infantes de carrion.")
-setdesc(30,"una fuente en lo hondo del robledo./alli yacen elvira y sol, sin sentido.")
-setdesc(31,"el palenque de carrion./tus campeones contra los traidores./lidia por tu honra.")
-setdesc(32,"valencia engalanada. tus hijas casan/con navarra y aragon. triunfo, cid!")
+# The description stays on screen after an action. Avoid naming an item as
+# present when the player may already be carrying it.
+setdesc(1,"el hogar, frio. las perchas, vacias./grazna una corneja. abajo relincha/babieca. al este queda burgos.")
+setdesc(2,"desde las ventanas te ven partir./dios, que buen vassallo!")
+setdesc(3,"en la cuadra, babieca golpea el/suelo. conoce el paso de su amo.")
+setdesc(4,"burgos te cierra sus puertas. sale/una nina. si fuerzas la entrada,/pierdes la honra.")
+setdesc(5,"nadie te mira a los ojos. solo/martin antolinez se acerca con pan/y un ardid.")
+setdesc(6,"raquel e vidas cuentan marcos./si abres las arcas selladas,/te perdera el engano.")
+setdesc(7,"en la glera del arlanzon, un sauce/hunde las raices en arena suelta.")
+setdesc(8,"el abad de cardena guarda a jimena/y a tus hijas. falta el oro.")
+setdesc(9,"la cera gotea en el altar. jimena/reza ante el cristo de marfil.")
+setdesc(10,"bodega de cardena. entre tinajas,/grano y aperos de la hueste.")
+setdesc(11,"la corriente del duero ruge./cruzar sin babieca o sin ensena/es morir.")
+setdesc(12,"al norte, castejon. al este,/alcocer. aqui espera minaya las/parias del botin para el rey.")
+setdesc(13,"al alba un portillo de castejon/se abre al mercado.")
+setdesc(14,"castejon es tuya. en el corral/piafan los caballos.")
+setdesc(15,"alcocer se alza sobre el jalon./si pudieras atraer a sus hombres/fuera del muro...")
+setdesc(16,"fariz y galve forman en el llano./pero bermudez aguarda tu senal.")
+setdesc(17,"en el pinar de tevar, el conde/berenguer te corta el paso.")
+setdesc(18,"huele a azahar. labradores moros/huyen de tu mesnada.")
+setdesc(19,"la huerta. un pozo de marmol./dicen que su agua mata.")
+setdesc(20,"valencia tras sus altos muros./un cerco largo rendira la plaza.")
+setdesc(21,"tiendas al viento. minaya trae/nuevas del rey. la hueste pide pan.")
+setdesc(22,"desde el mirador se ve la mar./junto al escano, la jaula del leon.")
+setdesc(23,"la playa. velas en el horizonte./la flota de bucar.")
+setdesc(24,"camara de elvira y sol./entre risas se habla de bodas.")
+setdesc(25,"el tesoro del alcazar. un atril,/arcas y un tahali en la pared.")
+setdesc(26,"en la playa te reta bucar. el/obispo jeronimo pide lid. si luchas/sin cenir tizona, moriras.")
+setdesc(27,"el rey alfonso recibe a tu hueste./se habla de perdon y de bodas.")
+setdesc(28,"robledo de corpes. una huella de/sangre baja hasta la fuente.")
+setdesc(29,"cortes de toledo. los infantes/palidecen. retarlos sin recobrar/las espadas te costara la honra.")
+setdesc(30,"al pie de una fuente yacen tus/hijas, elvira y sol.")
+setdesc(31,"los campeones te tienden las manos./enfrente, los de carrion.")
+setdesc(32,"valencia en fiesta. navarra y/aragon piden la mano de tus hijas.")
+
+# AYUDA / PISTA adds local clues to the three lines of general controls.
+# A slash is a hard line break. Keep each clue within two 36-column lines.
+HINTS = {
+    1: "lee el bando. baja a la cuadra.",
+    2: "al este, burgos. al oeste, vivar.",
+    3: "con la silla ya puedes montar.",
+    4: "habla con la nina. lleva tu pendon.",
+    5: "habla con el burgales.",
+    6: "antolinez sabe que meter dentro./llena, sella y empena.",
+    7: "cava junto al sauce.",
+    8: "da oro al abad. mira en la bodega.",
+    9: "mira el altar de cerca.",
+    10: "lleva cuerda y vianda.",
+    11: "duerme antes de cruzar.",
+    12: "vence en ambas villas./envia las parias desde aqui.",
+    13: "espera. con cuerda podras asaltar.",
+    14: "minaya espera tu botin al sur/de castejon.",
+    15: "finge la retirada. luego asalta.",
+    16: "da tu ensena. luego ataca.",
+    17: "convida al conde o vence en lid.",
+    18: "convida a quienes huyen.",
+    19: "echa cidra o una reliquia al pozo.",
+    20: "asalta cuando tengas agua sana.",
+    21: "habla con minaya. da vianda.",
+    22: "asoma al mirador. si la fiera sale,/domala sin armas.",
+    23: "mira la flota. al este, bucar.",
+    24: "lleva la gala a las bodas.",
+    25: "mueve el atril.",
+    26: "cine tizona. vence a bucar.",
+    27: "da dones o besa al rey. con la gala/casa a tus hijas.",
+    28: "lleva ambas pruebas. baja al agua.",
+    29: "ata tu barba. exige tus espadas./muestra los jirones. reta.",
+    30: "coge agua. socorre a tus hijas.",
+    31: "da cada espada. luego lidia.",
+    32: "acepta las nuevas bodas.",
+}
 
 SCENE = {r["id"]: r.get("scene","") for r in RM}
 EXITS = {r["id"]: r.get("exits",{}) for r in RM}
@@ -172,118 +214,133 @@ for i in ITEMS:
 NR=32
 
 # ----- RULES (data-driven; same logic runs in Python ref-engine and C64 BASIC) -----
-# flags: 1 antolinez 2 arcas_llenas 3 arcas_selladas 4 familia_segura 5 babieca 6 castejon
-# 7 alcocer 8 fariz 9 colada 10 parias 11 pozo 12 valencia 13 salvo 14 familia_val 15 bucar
-# 16 perdon 17 bodas 18 hijas_salvadas 19 espadas 20 honra 21 barba 24 angel 25 oro 26 reliq 27 corona
-# --- honra (deeds counted at the victory screen; legendary ending at 5+ of 6) ---
-# 24 sueno del angel  26 reliquia hallada  27 corona goda hallada  (item 29 moneda visigoda en bolsa)
-# 28 provisiones a la hueste (da vianda)   29 clemencia con los moros de la senda
-# 30 el leon del alcazar domado (7a gesta; leyenda a 6+ de 7)
+# 1 antolinez 2 arcas_llenas 3 arcas_selladas 4 familia_segura 5 babieca 6 castejon
+# 7 alcocer 8 fariz 9 colada 10 parias 11 pozo 12 valencia 13 salvo 14 familia_val
+# 15 bucar 16 perdon 17 bodas 18 hijas_salvadas 19 espadas 20 honra 21 barba
+# 22 moneda 23 ensena 24 angel 25 oro 26 reliquia 27 joya 28 vianda 29 clemencia
+# 30 leon 31 tizona cenida 32 alba 33 retirada 34 prueba 35 riepto
+# 36 tizona entregada 37 colada entregada
+MAXFLAG = 37
 R=[]
 def rule(room,v,o,need=(),forbid=(),setf=(),give=0,give2=0,take=0,msg="",kind=0,needi=0):
     R.append(dict(room=room,v=v,o=o,need=list(need),forbid=list(forbid),setf=list(setf),
                   give=give,give2=give2,take=take,msg=msg,kind=kind,needi=needi))
 # movement gates: (room,dir) -> dict(needf, needi, lose, msg)
-GATE={
- (11,"e"):dict(needf=[5],needi=5,lose=True,
-   msg="cruzas el duero sin guia ni montura. la mesnada se dispersa por los caminos y mueres olvidado en el yermo. fin."),
- (17,"e"):dict(needf=[10],needi=0,lose=False,
-   msg="aun no es tiempo de marchar a levante. despacha antes las parias al rey por mano de minaya."),
-}
-# --- cantar 1: destierro ---
-rule(1,20,2,msg="lees el bando: destierro en nueve dias. la injusticia te quema, mas partes con honra.")
-rule(1,1,101,msg="la corneja grazna a tu diestra al salir, a la siniestra al entrar en burgos. mal aguero, dicen los viejos.")
-rule(3,21,3,forbid=[5],setf=[5],needi=4,msg="ensillas y montas a babieca. el bayo relincha de gozo. ahora eres el cid a caballo, y nada te ataja.")
-rule(3,21,3,forbid=[5],msg="a pelo no vas a la guerra. coge antes la silla de montar, aqui en la cuadra.")
-rule(3,8,3,msg="vender a babieca? jamas. ni tras tu muerte volvera nadie a montarlo. asi lo jura el campeador.")
-rule(4,1,102,msg="la nina de nueve anos te habla: cid, el rey nos veda acogerte so pena de los ojos. id, y dios os valga. lloras y partes.")
-rule(4,41,119,kind=1,msg="forzar la puerta? danar a esta villa? un campeador no hace tal. tus propios caballeros volverian la cara. sin honra no hay cid. fin.")
-rule(5,1,103,setf=[1],msg="antolinez te ensena el ardid: llena dos arcas de arena, sellalas como oro y empenalas a raquel e vidas por marcos.")
-rule(7,44,0,give=29,setf=[22],msg="cavas en la arena y bajo el sauce hallas una moneda de oro visigoda. guino secreto al heredero de los godos!")
-rule(7,1,104,msg="arena fina y humeda se amontona en la glera bajo el sauce. tierra suelta: buen lugar para cavar.")
-rule(6,22,8,need=[1],forbid=[2],setf=[2],take=9,needi=9,msg="llenas las dos arcas de arena hasta los bordes. pesan como si fueran de oro macizo.")
-rule(6,23,8,need=[2],forbid=[3],setf=[3],msg="sellas y clavas las arcas. nadie diria que no guardan un tesoro. el ardid esta listo.")
-rule(6,24,8,need=[3],forbid=[25],setf=[25],give=14,msg="raquel e vidas prestan seiscientos marcos sobre las arcas, y aun un manto. juran no abrirlas en un anno. tienes oro!")
-rule(6,6,8,forbid=[3],msg="las arcas estan vacias aun. antolinez te dira que hacer con ellas.")
-rule(6,6,8,kind=1,msg="abres las arcas ante los prestamistas y descubren la arena. corre la voz de tu engano y nadie te fia ya. el destierro te ahoga. fin.")
-rule(8,8,14,forbid=[4],setf=[4],take=14,needi=14,msg="das los marcos al abad don sancho para dotar el monasterio. jimena y tus hijas quedan a salvo. dios te lo pague.")
-rule(8,1,106,msg="jimena llora y reza: merced, cid, en buen hora cinxiestes espada! te abraza como la una de la carne.")
-rule(9,1,105,forbid=[26],setf=[26],give=11,msg="tras el altar hallas una reliquia de san pedro, santa y secreta. su virtud purifica las aguas mas danadas.")
-rule(9,25,0,msg="rezas de hinojos. una paz honda te arma el corazon para lo que viene.")
-rule(11,25,0,forbid=[24],setf=[24],msg="duermes y se te aparece el arcangel gabriel: cabalga, cid, que todo te ira bien. despiertas con el alma en vilo.")
-rule(13,39,0,forbid=[6],msg="esperas al alba, agazapado. las puertas de castejon se abren al mercado, incautas...")
-rule(13,26,0,need=[],forbid=[6],setf=[6],needi=13,msg="con la cuerda escalas el muro mientras minaya corre la tierra. castejon cae sin perder un hombre. al botin!")
-rule(13,26,0,forbid=[6],msg="sin una cuerda no puedes escalar el muro de castejon.")
-rule(15,27,0,forbid=[7],msg="finges la huida y levantas el campo. los de alcocer, codiciosos, salen tras de ti dejando abierta la villa...")
-rule(15,26,0,forbid=[7],setf=[7],msg="vuelves grupas de golpe y asaltas alcocer por sorpresa. la villa es tuya. fariz y galve acuden iracundos.")
-rule(16,8,5,forbid=[23],setf=[23],needi=5,msg="das la ensena a pero bermudez: tenedla, mas no la metais en lid sin mi mandado. el la clava en las haces moras.")
-rule(16,26,0,need=[5,23],forbid=[8],setf=[8],give=22,msg="montado en babieca y con tu ensena al frente, cargas. fariz y galve huyen vencidos! gran botin, y parias para el rey.")
-rule(16,26,0,forbid=[23],msg="cargar sin ensena delantera? da antes tu pendon a pero bermudez, que el la clave en las haces moras.")
-rule(17,28,0,forbid=[9],setf=[9],give=17,msg="vences al conde berenguer mas lo sueltas con cortesia y le devuelves sus tierras. agradecido, te cede colada!")
-rule(17,26,0,forbid=[9],setf=[9],give=17,msg="derrotas al soberbio conde de barcelona y, magnanimo, lo liberas. te deja su espada colada. asi la gano el cid en tevar.")
-rule(12,40,16,need=[8],forbid=[10],setf=[10],take=15,needi=15,msg="envias las parias al rey alfonso por mano de minaya. el favor del rey empieza a tornar hacia ti.")
-# --- cantar 2: valencia ---
-# senda a levante: clemencia con los moros (honra; el cid amparaba moros y cristianos)
-rule(18,28,121,forbid=[29],setf=[29],msg="labradores moros huyen de tu hueste. el cid los ampara: quedad en paz, que conmigo nada perdereis. moros y cristianos te bendicen.")
-rule(21,1,116,need=[10],forbid=[13],setf=[13],give=18,msg="minaya vuelve de castilla: el rey, ablandado por las parias, concede salvoconducto para traer a tu familia a valencia.")
-# real del cid: repartir vianda a la mesnada (honra; el cid provee a los suyos para el cerco)
-rule(21,8,12,forbid=[28],setf=[28],take=12,needi=12,msg="repartes la vianda entre la hueste. comen y bendicen al cid: en buen hora nascio! te siguen al cerco con nuevo brio.")
-rule(19,53,109,forbid=[11],kind=1,msg="bebes del pozo emponzonado y las calenturas te abrasan antes de la boda. fin.")
-rule(19,29,0,forbid=[11],setf=[11],take=11,needi=11,msg="echas la reliquia de san pedro al pozo y el agua se aclara, dulce y sana. el cerco tendra de beber.")
-rule(19,29,0,forbid=[11],setf=[11],take=19,needi=19,msg="exprimes la cidra amarga en el pozo. su zumo purga el agua danada. el cerco tendra agua limpia.")
-rule(20,26,0,need=[11],forbid=[12],setf=[12],msg="asedias valencia mes tras mes hasta que el hambre la rinde. pero bermudez clava tu ensena en la torre. valencia es tuya, cid!")
-rule(20,26,0,forbid=[12],msg="sin agua sana, el cerco enferma y se deshace. purga antes el pozo de la huerta.")
-rule(22,1,108,msg="un mirador sobre la mar y el camino de castilla. asomate y otea quien viene.")
-rule(22,30,108,forbid=[13],msg="sin salvoconducto del rey no vendran los tuyos. minaya lo trae al real del cid.")
-rule(22,30,108,need=[12,13],forbid=[14],setf=[14],msg="desde el mirador ves llegar a jimena y a tus hijas. a vos, mugier ondrada, valencia por morada! lloras de gozo.")
-# --- el leon del alcazar (episodio del cantar; 7a gesta de honra) ---
-rule(22,1,120,need=[30],msg="la fiera duerme ya en su jaula. toda valencia recuerda como la tomaste por la melena, sin armas.")
-rule(22,45,120,need=[30],msg="el leon ya esta manso en su jaula.")
-rule(22,1,120,need=[17],forbid=[30],msg="el leon se ha soltado! fernando se esconde bajo el escanno; diego, tras la viga del lagar. la corte contiene el aliento. la fiera te mira.")
-rule(22,45,120,need=[17],forbid=[30],setf=[30],msg="te alzas sin armas, tomas al leon por la melena y lo llevas manso a la jaula. la corte se maravilla. los infantes, blancos de verguenza, no lo olvidaran.")
-rule(22,1,120,forbid=[17],msg="un leon del emir, tomado en la conquista, dormita en su jaula de hierro.")
-rule(22,45,120,forbid=[17],msg="el leon duerme en su jaula. no hay fiera que domar... por ahora.")
-# --- humour / easter-egg rules (all state-neutral) ---
-rule(22,26,120,need=[17],forbid=[30],msg="alzar tizona contra la fiera? la corte murmura. el cid no mata leones: los doma. (prueba DOMA LEON)")
-rule(22,26,120,need=[30],msg="la fiera duerme. dejala, que bastante verguenza cargan ya los infantes.")
-rule(3,42,3,msg="besas el testuz de babieca. el bayo resopla, digno, y te perdona la confianza.")
-rule(29,52,113,msg="mesar barbas en las cortes? la tuya esta atada por si acaso... y la del cid nadie oso mesarla jamas.")
-rule(1,25,0,msg="te santiguas ante el aguero de la corneja. buen viento y buena ventura, campeador.")
-rule(25,43,111,forbid=[27],setf=[27],give=30,msg="mueves el atril y tras el hallas una corona votiva visigoda, de oro y esmeraldas. tesoro secreto!")
-# playa de valencia: otear la flota de bucar (densidad; tension antes de la lid)
-rule(23,1,122,msg="las velas de bucar cubren la mar: cincuenta mil vienen a cobrar valencia. el cid no tiembla; aprieta el puno sobre tizona.")
-rule(26,1,112,msg="el obispo don jeronimo te pide la primera herida: esta lid yo la quiero por mi alma! y bendice a la hueste.")
-rule(26,31,21,needi=21,msg="cines tizona al cinto. su hoja arroja lumbre. ahora si: que venga bucar.")
-rule(26,26,0,need=[5],forbid=[15],setf=[15],give=23,give2=24,needi=21,msg="con tizona en mano y babieca al galope: tornate, bucar! lo derribas y le ganas tizon, y su pabellon de oro y seda. la cimitarra sera don para el rey.")
-rule(26,26,0,forbid=[15],kind=1,msg="enfrentas a bucar sin cenir tizona y el moro te derriba. valencia cae en manos almoravides. fin.")
-rule(27,8,23,need=[15],forbid=[16],setf=[16],take=23,needi=23,msg="presentas al rey la cimitarra de bucar. alfonso, contento, te otorga su perdon entero. eres su vassallo y su amigo.")
-rule(27,42,115,need=[15],forbid=[16],setf=[16],msg="besas la mano del rey en senal de vassallaje. el te alza y te perdona ante toda la corte.")
-rule(27,8,3,msg="ofreces babieca al rey. alfonso lo rehusa: si tal fiziesse, el cavallo non serie tan bien colodrado. quedese con vos, cid.")
-rule(27,32,0,forbid=[16],msg="el rey no te ha perdonado aun. vence a bucar y traele su cimitarra en don.")
-rule(27,32,0,need=[16],forbid=[17],setf=[17],take=20,needi=20,msg="casas a elvira y a sol con los infantes, y das el manto de bodas. corre nueva: el leon del alcazar anda suelto! ojala no lo lamentes...")
-# --- cantar 3: corpes y cortes ---
-rule(28,1,114,need=[17],msg="los infantes huyeron tras azotar y abandonar a tus hijas. recoge la prueba: el manto roto y las cinchas.")
-rule(30,33,0,need=[17],forbid=[18],setf=[18],needi=27,msg="socorres a tiempo a tus hijas y con el agua de la fuente vuelven en si. felez munoz las pone a salvo. viviran, y veran justicia.")
-rule(30,8,27,need=[17],forbid=[18],setf=[18],take=27,needi=27,msg="das agua de la fuente a tus hijas desmayadas. abren los ojos. las salvas de una muerte segura en el monte.")
-rule(29,1,113,msg="tu barba, crecida en el destierro, jamas fue mesada de nadie. es tu honra hecha carne.")
-rule(29,34,113,forbid=[21],setf=[21],msg="atas tu barba con un cordon. por aquesta barba que nadie no messo! asi entras a las cortes, intocado y firme.")
-rule(29,35,0,need=[18],forbid=[19],setf=[19],give=21,give2=17,msg="exiges en justicia tizona y colada, que diste a los infantes. el rey manda que te las devuelvan. recobras tus espadas!")
-rule(29,36,25,need=[19],needi=25,msg="muestras a las cortes el manto roto y las cinchas. un murmullo de horror recorre la sala. la afrenta queda probada.")
-rule(29,37,114,need=[18,19],msg="retas a riepto a los infantes de carrion. pero bermudez, antolinez y muno gustioz seran tus campeones. al palenque!")
-rule(29,37,114,forbid=[18],msg="tus hijas aun yacen en corpes. baja al robledo y socorrelas antes.")
-rule(29,37,114,need=[18],forbid=[19],kind=1,msg="retar sin haber recobrado las espadas ni mostrado la prueba? los jueces te tienen por loco. pierdes el pleito y tu honra. fin.")
-rule(31,8,21,need=[19],needi=21,msg="das tizona a pero bermudez. con ella derribara a fernando, que clamara vencido.")
-rule(31,8,17,need=[19],needi=17,msg="das colada a martin antolinez. con ella derribara a diego gonzalez en el palenque.")
-rule(31,26,0,need=[19],forbid=[20],setf=[20],msg="tus tres campeones vencen: pero a fernando, antolinez a diego, muno a asur. los de carrion quedan por traidores. tu honra resplandece!")
-rule(31,26,0,forbid=[19],msg="al palenque sin las espadas recobradas, tus campeones flaquean. recobralas antes en las cortes.")
-rule(32,38,0,need=[12,14,20],give=28,kind=2,msg="aceptas las nuevas bodas: tus hijas, antes afrentadas, casan con navarra y aragon, y seran reinas. victoria, campeador!")
-rule(32,38,0,msg="aun no, campeador: falta ganar valencia, traer a los tuyos y vencer en el palenque.")
+GATE = {}
+def gate(room, direction, flags, msg, item=0, lose=False):
+    assert direction in EXITS[room] and (room, direction) not in GATE
+    GATE[room, direction] = dict(needf=flags, needi=item, lose=lose, msg=msg)
 
-# --- contextual MIRA on scenery: two gameplay hints only.  The C64 build is
-#     at its BASIC-RAM edge (~1.1 KB free); each rule costs ~150 bytes of the
-#     free heap the game needs to defer the C64's O(n^2) GC, so this is kept to
-#     the two examines that carry real hints and no more. ---
-rule(19,1,109,msg="un pozo de marmol en la huerta. dicen que su agua esta danada: guardate de beber de el.")
-rule(25,1,111,msg="un atril de hierro junto al muro. firme parece... mas quiza algo guarde tras de si.")
+gate(8, "s", [4], "el abad necesita oro para cuidar de los tuyos.")
+gate(11,"e", [5], "sin caballo o sin ensena, la hueste se dispersa. el duero te arrastra. fin.", item=5, lose=True)
+# Do not let someone who dropped the banner on the far bank strand it
+# behind the lethal crossing by walking back to Cardena.
+gate(12,"o", [], "recoge la ensena antes de volver al duero.", item=5)
+gate(13,"e", [6], "aun no has tomado castejon.")
+gate(15,"e", [7], "antes has de tomar alcocer.")
+gate(17,"e", [9,10], "para ir a levante, gana colada y envia las parias al rey.")
+gate(20,"e", [12], "primero rinde valencia.")
+gate(23,"e", [14], "busca a los tuyos en el mirador.")
+gate(26,"e", [15], "bucar sigue en pie.")
+gate(27,"e", [17], "aun no se han celebrado las bodas.")
+gate(29,"u", [35], "sin reto no hay duelo.")
+gate(31,"e", [20], "la lid aun no se ha decidido.")
+
+# --- cantar 1: el destierro ---
+rule(1,20,2,msg="por orden del rey, en nueve dias dejaras castilla. la cera lleva el sello de alfonso.")
+rule(1,1,101,msg="a la diestra al salir de vivar. a la siniestra al entrar en burgos. mal aguero.")
+rule(3,21,3,forbid=[5],setf=[5],needi=4,msg="aprietas la cincha y montas. babieca hoza la tierra. ahora, a burgos!")
+rule(3,21,3,forbid=[5],msg="a pelo? coge la silla primero.")
+rule(3,8,3,msg="dar a babieca? ni a un rey!")
+rule(4,1,102,msg="la nina tiene nueve anos. cid, el rey nos veda acogerte so pena de los ojos. id, y dios os valga.")
+rule(4,41,119,kind=1,msg="la puerta cede. tras ella, la nina llora. uno a uno tus hombres te dejan. sin honra no hay cid. fin.")
+rule(5,1,103,setf=[1],msg="antolinez murmura: llena de arena las arcas, sellalas como oro y empenalas a raquel e vidas.")
+rule(7,44,0,forbid=[22],give=29,setf=[22],msg="cavas bajo el sauce. entre dos raices asoma el perfil de un rey godo. una moneda de oro!")
+rule(7,1,104,msg="la primera lluvia ha dejado la arena blanda. buen sitio para cavar.")
+rule(6,22,8,need=[1],forbid=[2],setf=[2],take=9,needi=9,msg="llenas las arcas de arena. apenas puedes levantar una.")
+rule(6,23,8,need=[2],forbid=[3],setf=[3],msg="un clavo. otro. derrites la cera y sellas las arcas. no las abras!")
+rule(6,24,8,need=[3],forbid=[25],setf=[25],give=14,msg="seiscientos marcos de oro. raquel e vidas juran no abrir las arcas en un anno. rumbo a cardena!")
+rule(6,6,8,forbid=[3],msg="aun no hay sello. antolinez conoce el ardid.")
+rule(6,6,8,kind=1,msg="un hilo de arena cae al suelo. los dos prestamistas te miran. nadie volvera a fiarte un maravedi. fin.")
+rule(8,8,14,forbid=[4],setf=[4],take=14,needi=14,msg="el abad recibe el oro. jimena y tus hijas quedan a salvo en cardena.")
+rule(8,1,106,msg="jimena llora: merced, cid, en buen hora cinxiestes espada! os partis como la una de la carne.")
+rule(9,1,105,forbid=[26],setf=[26],give=11,msg="tras el altar hallas una reliquia de san pedro. dicen que limpia hasta el agua envenenada.")
+rule(9,25,0,msg="rezas de hinojos. la llama de un cirio se endereza.")
+rule(11,25,0,forbid=[24],setf=[24],msg="el angel gabriel te habla en suenos: cabalga, cid, que todo te ira bien. despiertas al alba.")
+rule(13,39,0,forbid=[6],setf=[32],msg="un carro de heno entra al mercado. los guardias miran al portillo. ahora!")
+rule(13,26,0,need=[32],forbid=[6],setf=[6],needi=13,msg="echas la cuerda y escalas el muro sin ser visto. castejon cae sin perder un hombre. al botin!")
+rule(13,26,0,forbid=[6],msg="necesitas cuerda de cardena y esperar a que se abra el mercado.")
+rule(15,27,0,forbid=[7],setf=[33],msg="levantas el campo. salen tras de ti hasta los guardias de la puerta...")
+rule(15,26,0,need=[33],forbid=[7],setf=[7],msg="vuelves grupas y entras a galope. alcocer es tuya. al este acuden fariz y galve.")
+rule(15,26,0,forbid=[7],msg="demasiados guardias. finge que te retiras.")
+rule(16,8,5,forbid=[23],setf=[23],needi=5,msg="das la ensena a pero bermudez. no la metais en lid sin mi mandado!")
+rule(16,26,0,need=[5,23],forbid=[8],setf=[8],give=22,msg="tu ensena cruza el campo. tras ella, seiscientos jinetes. fariz y galve huyen! vuelve a la frontera y envia las parias.")
+rule(16,26,0,forbid=[23],msg="da antes tu ensena a pero bermudez.")
+rule(17,28,118,forbid=[9],setf=[9],give=17,msg="el conde rehusa el pan del vencido. le ofreces el del hombre libre. come y te entrega colada.")
+rule(17,26,0,forbid=[9],setf=[9],give=17,msg="vences al conde. tomas su espada colada y lo dejas marchar.")
+rule(12,40,16,need=[8],forbid=[10],setf=[10],take=15,needi=15,msg="minaya lleva a alfonso su parte del botin. ya puedes partir al sur.")
+rule(12,40,16,forbid=[10],msg="lleva el botin de castejon y vence a fariz y galve antes de enviar las parias.")
+
+# --- cantar 2: valencia ---
+rule(18,28,121,forbid=[29],setf=[29],msg="compartes tu pan. quedad en paz, que conmigo nada perdereis. los labradores vuelven a sus campos.")
+rule(21,1,116,need=[10],forbid=[13],setf=[13],give=18,msg="minaya trae el sello de alfonso! con este salvoconducto, jimena y tus hijas podran venir.")
+rule(21,8,12,forbid=[28],setf=[28],take=12,needi=12,msg="repartes la vianda. de tienda en tienda se oye: en buen hora nascio!")
+rule(19,53,109,forbid=[11],kind=1,msg="bebes. al anochecer te abrasa la fiebre. al alba doblan las campanas. fin.")
+rule(19,29,11,forbid=[11],setf=[11],take=11,needi=11,msg="la reliquia se hunde. el agua vuelve a ser clara y dulce.")
+rule(19,29,19,forbid=[11],setf=[11],take=19,needi=19,msg="exprimes la cidra. el zumo amarga el agua, pero ya es segura.")
+rule(19,29,109,forbid=[11],msg="echa al pozo la cidra o la reliquia.")
+rule(19,53,109,need=[11],msg="bebes a grandes tragos. el agua esta sana.")
+rule(20,26,0,need=[11],forbid=[12],setf=[12],msg="pasan los meses. una manana tu pendon ondea sobre la torre. valencia es tuya, cid!")
+rule(20,26,0,forbid=[12],msg="sin agua sana enferma la hueste. purga el pozo de la huerta.")
+rule(22,1,108,msg="desde aqui se ve el camino de castilla. asomate.")
+rule(22,30,108,forbid=[13],msg="minaya trae el salvoconducto al real. buscalo al norte de la huerta.")
+rule(22,30,108,need=[12,13],forbid=[14],setf=[14],msg="dos ninas corren por la calzada. tras ellas, jimena! a vos, mugier ondrada, valencia por morada!")
+rule(22,1,120,need=[30],msg="el leon duerme a tus pies.")
+rule(22,45,120,need=[30],msg="ya esta manso.")
+rule(22,1,120,need=[17],forbid=[30],msg="el leon anda suelto! fernando se mete bajo el escano. diego se esconde tras el lagar. la fiera te mira.")
+rule(22,45,120,need=[17],forbid=[30],setf=[30],msg="le tomas la melena. baja la cabeza y te sigue hasta la jaula. todos rien al ver salir a los infantes. ellos no lo olvidaran.")
+rule(22,1,120,forbid=[17],msg="entre dos barrotes asoma una garra enorme.")
+rule(22,45,120,forbid=[17],msg="duerme. por ahora...")
+rule(22,26,120,need=[17],forbid=[30],msg="guarda tizona. el cid no mata leones. los doma.")
+rule(22,26,120,need=[30],msg="dejalo dormir.")
+rule(3,42,3,msg="babieca resopla, digno, y te perdona la confianza.")
+rule(29,52,113,msg="la barba del cid nadie oso mesarla jamas.")
+rule(1,25,0,msg="te santiguas. buen viento, campeador.")
+rule(25,43,111,forbid=[27],setf=[27],give=30,msg="el atril raspa la losa. detras brilla una corona votiva de los godos, de oro y esmeraldas!")
+rule(23,1,122,msg="cincuenta mil vienen por valencia. ni un palmo de mar entre sus velas.")
+rule(26,1,112,msg="don jeronimo pide el primer lance: esta lid yo la quiero por mi alma!")
+rule(26,31,21,forbid=[15],setf=[31],needi=21,msg="cines tizona. la hoja arroja lumbre. que venga bucar!")
+rule(26,26,0,need=[31],forbid=[15],setf=[15],give=23,give2=24,needi=21,msg="tornate, bucar! lo alcanzas junto al mar. ganas su cimitarra y su pabellon. lleva los dones al rey.")
+rule(26,26,0,forbid=[15],kind=1,msg="sin tizona cenida no detienes el golpe. valencia cae con su senor. fin.")
+rule(27,8,23,need=[15],forbid=[16],setf=[16],take=23,needi=23,msg="entregas la cimitarra. alfonso te abre los brazos. te perdona!")
+rule(27,42,115,need=[15],forbid=[16],setf=[16],msg="besas la mano del rey. el te alza y te perdona ante la corte.")
+rule(27,8,3,msg="alfonso rehusa: nadie montara ese caballo mejor que vos.")
+rule(27,32,123,forbid=[16],msg="antes, el perdon del rey. dale los dones de bucar.")
+rule(27,32,123,need=[16],forbid=[17],setf=[17],take=20,needi=20,msg="elvira y sol se casan con los infantes. en plena fiesta llega un jinete: el leon del alcazar anda suelto!")
+# --- cantar 3: corpes y cortes ---
+rule(28,1,114,need=[17],msg="los infantes huyeron tras azotar a tus hijas. lleva los jirones y las cinchas a las cortes.")
+rule(30,33,123,need=[17],forbid=[18],setf=[18],take=27,needi=27,msg="mojas sus labios. elvira abre los ojos. sol te aprieta la mano. viviran, y veran justicia.")
+rule(30,8,27,need=[17],forbid=[18],setf=[18],take=27,needi=27,msg="das agua a tus hijas. abren los ojos. estan a salvo.")
+rule(29,1,113,msg="crecio en el destierro. atala antes de hablar ante el rey.")
+rule(29,34,113,forbid=[21],setf=[21],msg="atas tu barba con un cordon. por aquesta barba que nadie no messo!")
+rule(29,35,124,need=[18,21],forbid=[19],setf=[19],needi=26,give=21,give2=17,msg="dejas las cinchas ante el rey. a tu demanda, los infantes devuelven tizona y colada.")
+rule(29,35,124,forbid=[19],msg="socorre a tus hijas, trae las cinchas y ata tu barba antes de pedir justicia.")
+rule(29,36,25,need=[19],forbid=[34],setf=[34],needi=25,msg="alzas los jirones. ni una voz en la sala. la afrenta queda probada.")
+rule(29,37,114,need=[34],forbid=[35],setf=[35],msg="retas a los infantes. dan un paso al frente pero, martin y muno. al palenque!")
+rule(29,37,114,forbid=[18],msg="tus hijas yacen en corpes. baja a la fuente y socorrelas.")
+rule(29,37,114,need=[18],forbid=[19],kind=1,msg="sin las espadas, los jueces te toman por loco. pierdes pleito y honra. fin.")
+rule(29,37,114,need=[19],forbid=[34],msg="muestra antes los jirones del manto.")
+rule(31,8,21,need=[19],forbid=[36],setf=[36],needi=21,take=21,msg="pero bermudez recibe tizona y mira a fernando.")
+rule(31,8,17,need=[19],forbid=[37],setf=[37],needi=17,take=17,msg="das colada a martin antolinez. diego retrocede un paso.")
+rule(31,26,0,need=[36,37],forbid=[20],setf=[20],msg="pero vence a fernando, martin a diego y muno a asur. los de carrion quedan por traidores. tu honra resplandece!")
+rule(31,26,0,forbid=[20],msg="da tizona y colada a tus campeones.")
+rule(32,38,0,need=[20],give=28,kind=2,msg="aceptas las bodas. elvira y sol seran reinas. victoria, campeador!")
+rule(19,1,109,forbid=[11],msg="un olor acre sube del fondo. no bebas.")
+rule(25,1,111,msg="un surco en la piedra. alguien ha movido el atril.")
+
+rule(8,1,107,forbid=[4],msg="el abad baja la voz. el rey nos vigila, rodrigo. sin oro, como dare pan a vuestras hijas?")
+rule(23,1,110,msg="la espuma arrastra un remo partido. mas alla se ve la flota.")
+rule(16,1,117,forbid=[23],msg="senor, confiadme el pendon. si esperais mucho saldre solo!")
+rule(26,1,125,forbid=[15],msg="bucar te llama desde la orilla. tienes tizona cenida?")
 
 print("spec loaded: rooms=%d items=%d verbs=%d rules=%d gates=%d"%(NR,NI,len(set(VERB.values())),len(R),len(GATE)))

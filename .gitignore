@@ -6,3 +6,7 @@ __pycache__/
 build/*.prg
 build/card_*.png
 build/montage.png
+
+# Local emulators, artwork masters, writable disks and playtest captures
+.local/
+captures/

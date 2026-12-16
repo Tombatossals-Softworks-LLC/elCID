@@ -1,8 +1,10 @@
-EL CID CAMPEADOR - SOLUCION (CRITICAL PATH)
+EL CID CAMPEADOR - SOLUCION (107 ORDENES)
 ============================================
 
-Ordenes de DOS palabras (verbo + nombre). Direcciones:
-norte sur este oeste arriba abajo (o n s e o, y arriba/abajo).
+Escribe un verbo y un nombre. Tambien valen los articulos.
+Puedes decir COGE LA SILLA, HABLA CON LA NINA o VE AL ESTE.
+Para moverte basta N, S, E, O, SUBE o BAJA.
+AYUDA muestra los mandos. PISTA da una pista. I abre la bolsa.
 
 Esta solucion logra el FINAL LEGENDARIO: gana la guerra Y
 recoge las siete gestas de honra (marcadas con *).
@@ -130,22 +132,25 @@ Tras ACEPTA en el triunfo, con las siete gestas (*):
 *** LA LEYENDA DEL CAMPEADOR ***
 "oy los reyes de espanna sos parientes son."
 
-Con 6+ de 7 hay final legendario; con menos igual se gana, y el final muestra
-tu HONRA (de 7) y te invita a buscar lo que falta.
+Con seis o siete gestas veras el final legendario.
+Tambien se puede ganar sin ninguna de ellas. En la huerta
+prueba COGE CIDRA y ECHA CIDRA en lugar de ECHA RELIQUIA.
+En el pinar puedes vencer al conde o invitarlo a tu mesa.
+En la vega tambien puedes pedir perdon con BESA REY.
 
 LAS SIETE GESTAS DE HONRA (final legendario con 6 o mas):
-108. CAVA en la glera del Arlanzon -> moneda visigoda.
-109. MIRA ALTAR en la capilla      -> reliquia de san pedro.
-110. DUERME en el vado del Duero    -> sueno del angel.
-111. MUEVE ATRIL en el tesoro       -> corona goda.
-112. DA VIANDA en el real del Cid   -> provisiones a la hueste.
-113. CONVIDA MOROS en la senda      -> clemencia (moros y
+ *   CAVA en la glera del Arlanzon -> moneda visigoda.
+ *   MIRA ALTAR en la capilla      -> reliquia de san pedro.
+ *   DUERME en el vado del Duero    -> sueno del angel.
+ *   MUEVE ATRIL en el tesoro       -> corona goda.
+ *   DA VIANDA en el real del Cid   -> provisiones a la hueste.
+ *   CONVIDA MOROS en la senda      -> clemencia (moros y
      cristianos te bendicen).
-114. DOMA LEON en el alcazar        -> el leon suelto tras
+ *   DOMA LEON en el alcazar        -> el leon suelto tras
      las bodas (vuelve al alcazar cuando corra la nueva).
 
 Muertes (seis, todas anunciadas antes por la sala):
-  - cruzar el duero sin babieca y sin ensena
+  - cruzar el duero sin babieca o sin ensena
   - beber del pozo de la huerta sin purgarlo
   - enfrentar a bucar sin cenir tizona
   - forzar la puerta de burgos

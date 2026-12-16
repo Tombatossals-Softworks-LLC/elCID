@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""One command that rebuilds everything and proves it is correct.
-
-There are no C64 ROMs in this environment, so the game cannot be *run* here.
-Every claim about it is therefore established statically, and this script is
-the single entry point that establishes them, in dependency order:
+"""Rebuild and check the classic BASIC editions without requiring ROMs.
+See native/build.py for Leyenda and vice_smoke.py for the emulator tests.
 
   1  cidsim      the reference engine auto-plays the critical path      -> winnable
                  and gathers all 7 gestas                               -> legendary reachable

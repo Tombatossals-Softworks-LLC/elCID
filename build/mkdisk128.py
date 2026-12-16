@@ -2,8 +2,8 @@
 """Assemble the C128 deliverables: ELCID-128.PRG and elcid128.d64.
 
 The game PRG is self-contained: the tokenised --detail build (must end below
-$A000) is zero-padded up to $A000 and the 19 200-byte packed art blob
-(rooms.packed_blob) is appended, so all 32 hand-drawn scenes ride inside the
+$A000) is zero-padded up to $A000 and the RLE-compressed art blob
+(rooms.rle_blob) is appended, so all 32 hand-drawn scenes ride inside the
 one file and a room paint is a single ~10 ms ML blit — no per-room disk access.
 The SAME bytes are written as ELCID-128.PRG (standalone: run it from anywhere)
 and as "elcid128" on the disk (where the ending story-cards also live; run
@@ -42,7 +42,7 @@ def build_game_prg(work):
     The whole PRG ends below $D000 — the empirically safe zone for a big
     C128 BASIC load (past ~$F000 the post-load machinery wedges)."""
     import rooms
-    run("python3", os.path.join(HERE, "build_bas.py"), "--detail", cwd=HERE)
+    run(sys.executable, os.path.join(HERE, "build_bas.py"), "--detail", cwd=HERE)
     tok_path = os.path.join(work, "game_tok")
     run("petcat", "-w70", "-o", tok_path, "--", os.path.join(ELCID, "elcid-128.bas"))
     assert_line_lengths(tok_path)

@@ -74,18 +74,8 @@ T = _load_textaudit()
 GOLDEN = os.path.join(HERE, "transcripts")
 SOLUTION = [c.strip() for c in C.CRITPATH if c.strip()]
 
-# Rules the corridor search is not expected to fire, with the reason.  This list
-# exists so that a rule going quiet is loud: anything uncovered and NOT named
-# here fails the run.
-OFF_CORRIDOR = {
-    36: "the alternate well purge -- squeezing the bitter cidra instead of "
-        "casting in the relic.  Both are `echa` in room 19; rule 35 wins the "
-        "match whenever the relic is carried, and the solution always carries "
-        "it, so firing 36 needs three moves off the path (drop the relic, take "
-        "the cidra, echa).  --deep searches to depth 3 and does fire it, which "
-        "is why this is a note at depth 2 and not an exemption: measured at "
-        "82/82 rules, 47 467 states, 134 s.",
-}
+# Explicit well targets let the explorer reach both purges within two moves.
+OFF_CORRIDOR = {}
 
 # ---------------------------------------------------------------------------
 #  shared state helpers
@@ -463,7 +453,7 @@ def scenarios():
     return {
         "critical-path": SOLUTION,
         "death-forzar-puerta": "baja|monta babieca|sube|este|este|fuerza puerta".split("|"),
-        "death-duero-a-pie": "este|este|coge ensena|este|sur|este|sur|este".split("|"),
+        "death-duero-a-pie": C.DUERO_FOOT,
         "death-arcas-selladas": ("este|este|este|mira antolinez|sur|coge arena|oeste|"
                                  "llena arcas|sella arcas|abre arcas").split("|"),
         "refusals": ["mira", "i", "coge castillo", "coge manto", "coge manto",
@@ -514,6 +504,68 @@ def run_transcripts(args):
     return bad
 
 # ---------------------------------------------------------------------------
+def check_story():
+    """A model can agree with its own bug. Assert the intended outcomes too."""
+    import re
+    for target in ("elcid-c64d.bas", "elcid-128.bas"):
+        with open(os.path.join(HERE, "..", target)) as f:
+            lines = {int(n): rest for line in f for n, rest in [line.strip().split(" ", 1)]}
+        # GRABA formerly indexed one element past DIM on both machines.
+        limit = int(re.search(r"fl%\((\d+)\)", lines[11])[1])
+        assert limit == S.MAXFLAG, (target, limit)
+        for line in (851, 862):
+            assert f"for j=0 to {limit}:" in lines[line], (target, lines[line])
+        assert "gosub 670" in lines[513], (target, "movement must include every guard")
+    assert P.basemu.gates == {
+        (r, "nseoud".index(d)+1): (g["needf"], g["needi"], g["lose"])
+        for (r, d), g in S.GATE.items()
+    }
+    def play(commands):
+        table = P.Table()
+        for cmd in commands:
+            problems, _ = table.do(cmd)
+            assert not problems, (cmd, problems)
+        return table.sim
+
+    # The parser tolerates articles, prepositions and redundant spaces.
+    g = play(["  coge  el  manto", "ve al este", "ve al este", "habla con la nina"])
+    assert g.rm == 4 and g.loc[1] == -1 and g.rule >= 0
+    assert "nina" in g.last
+    assert P.basemu.vb["pista"] == P.basemu.vb["ayuda"] == 12
+
+    # The player chooses the remedy, even when carrying both. A nonsensical
+    # command must never consume either one.
+    for noun, consumed in [("cidra", 19), ("reliquia", 11), ("manto", 0)]:
+        g = play(C.until("echa reliquia") + ["coge la cidra", "echa la " + noun])
+        assert (11 in g.flags) == bool(consumed)
+        for item in (11,19):
+            assert g.loc[item] == (0 if item == consumed else -1)
+
+    # A missing standard must be recoverable before returning across the river.
+    g = play(C.until("espera") + ["sur", "deja ensena", "oeste"])
+    assert g.rm == 12 and not g.over and g.loc[5] == 12
+    for before, cmds, room in [
+        ("espera", ["asalta","este"], 13),
+        ("finge", ["asalta","este"], 15),
+        ("muestra jirones", ["reta infantes","sube"], 29),
+        ("da colada", ["lidia","este"], 31),
+    ]:
+        g = play(C.until(before) + cmds)
+        assert not g.over and g.rm == room, before
+
+    # A player bypassing every optional deed can still win via the cidra.
+    plain = []
+    for cmd in SOLUTION:
+        if cmd == "echa reliquia":
+            plain.extend(["coge cidra", "echa cidra"])
+        elif cmd not in ("cava","mira altar","duerme","mueve atril","da vianda",
+                         "convida moros","doma leon"):
+            plain.append(cmd)
+    g = play(plain)
+    assert g.over == 1 and P.honra(g.flags) == 0
+    print("STORY: both builds, parser, choices, safeguards and 0/7 victory OK")
+
+
 def main():
     ap = argparse.ArgumentParser(description="players who actually play El Cid")
     ap.add_argument("--explore", action="store_true")
@@ -545,6 +597,7 @@ def main():
     bad = 0
     t0 = time.time()
     if args.explore or not picked:
+        check_story()
         bad += run_explore(args); print()
     if args.spoiler or not picked:
         bad += run_spoiler(args); print()

@@ -170,7 +170,7 @@ def emu_response(g):
 # ---------------------------------------------------------------------- state
 SIM_OVER = {-1: "LOSE", 1: "WIN", 0: "OK"}
 EMU_OVER = {2: "LOSE", 1: "WIN", 0: "OK"}
-MAXFLAG = 31
+MAXFLAG = S.MAXFLAG
 # All seven gestas are flags, so honour is monotonic: a flag is never cleared,
 # and nothing you do afterwards can take a deed back.  The coin used to be
 # counted by being in your inventory, which made DEJA MONEDA hand back an

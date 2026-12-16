@@ -10,7 +10,16 @@ for i, it in S.ITEMS.items():
     for syn in it[1]: NOUN.setdefault(syn, i)
 for w, c in S.SCEN.items(): NOUN.setdefault(w, c)
 DIRW = {"n":"n","norte":"n","s":"s","sur":"s","e":"e","este":"e","o":"o","oeste":"o",
-        "u":"u","sube":"u","arriba":"u","d":"d","baja":"d","abajo":"d"}
+        "sube":"u","arriba":"u","baja":"d","abajo":"d"}
+
+# Ignore articles between the verb and the first meaningful noun.
+SKIP = {"el", "la", "los", "las", "a", "al", "con", "un", "una", "de", "del"}
+
+# Keep the reference order for first-match rules. Probes in the exhaustive
+# explorer otherwise walk every room on every command, including movement.
+RULES = {}
+for index, row in enumerate(S.R):
+    RULES.setdefault((row["room"], row["v"]), []).append((index, row))
 
 class Game:
     def __init__(s):
@@ -21,14 +30,17 @@ class Game:
         if s.over: return
         s.rule = -1                    # index into S.R of the rule that fired
         ws = cmd.split()
-        w1 = ws[0] if ws else ""; w2 = ws[1] if len(ws) > 1 else ""
+        w1 = ws[0] if ws else ""
+        w2 = ""
+        for word in ws[1:]:
+            if word not in SKIP:
+                w2 = word
+                break
         va = S.VERB.get(w1, 0); ob = NOUN.get(w2, 0)
         di = DIRW.get(w1, "")
         if va == 5 and not di: di = DIRW.get(w2, "")
         # 1) special rules
-        for ri, r in enumerate(S.R):
-            if r["room"] != s.rm: continue
-            if r["v"] != va: continue
+        for ri, r in RULES.get((s.rm, va), ()):
             if r["o"] != 0 and r["o"] != ob: continue
             if any(f not in s.flags for f in r["need"]): continue
             if any(f in s.flags for f in r["forbid"]): continue
@@ -80,7 +92,7 @@ class Game:
             if s.over: break
         return s.over
 
-# Legendary critical path: wins AND gathers all 6 honra deeds (cava=moneda,
+# Legendary critical path: wins AND gathers all 7 honra deeds (cava=moneda, doma leon,
 # convida moros=clemencia, da vianda=provisiones, plus reliquia/corona/angel).
 CRITPATH = """lee carta|coge manto|mira corneja|baja|coge silla|monta babieca|sube|este|este|
 mira nina|coge ensena|este|mira antolinez|sur|coge arena|cava|oeste|llena arcas|sella arcas|empena arcas|
@@ -100,7 +112,7 @@ print("final room:", g.rm, "| flags:", sorted(g.flags))
 assert res == 1, "CRITICAL PATH DID NOT WIN"
 
 # prove the LEGENDARY ending is reachable (honra computed from final state,
-# mirroring the BASIC end-screen: flags 24/26/27/28/29/30 + moneda item 29).
+# mirroring the BASIC end-screen: flags 22/24/26/27/28/29/30).
 ho = ((22 in g.flags) + (24 in g.flags) + (26 in g.flags) + (27 in g.flags)
       + (28 in g.flags) + (29 in g.flags) + (30 in g.flags))
 print("HONRA (deeds): %d of 7 -> %s" % (ho, "LEGENDARY ending" if ho >= 6 else "standard ending"))
@@ -113,18 +125,17 @@ def check(name, cmds, want):
     ok = (g.over == want)
     print(" %-32s over=%2d %s" % (name, g.over, "OK" if ok else "!! FAIL"))
     return ok
+DUERO_FOOT = CRITPATH[7:23] + ["sur", "este"]
+def until(order):
+    return CRITPATH[:CRITPATH.index(order)]
+
 allok = True
-allok &= check("forzar puerta burgos", "baja|monta babieca|sube|este|este|fuerza puerta".split("|"), -1)
-allok &= check("cruzar duero sin babieca",
-   "este|este|coge ensena|este|sur|este|sur|este".split("|"), -1)
-allok &= check("abrir arcas selladas (engano)",
-   "este|este|este|mira antolinez|sur|coge arena|oeste|llena arcas|sella arcas|abre arcas".split("|"), -1)
-allok &= check("abrir arcas vacias (ya no mata)",
-   "este|este|este|mira antolinez|sur|coge arena|oeste|abre arcas".split("|"), 0)
-allok &= check("beber pozo emponzonado (need reach r19; just verify rule)",
-   None, None) if False else True
-# direct: reach huerta and drink unpurged well -> lose (use a minimal valid path)
-g2=Game()
-g2.flags={1,2,3,4,5,6,7,8,9,10}; g2.loc[5]=-1; g2.rm=19
-g2.do("bebe pozo"); print(" %-32s over=%2d %s"%("beber pozo sin purgar", g2.over, "OK" if g2.over==-1 else "!! FAIL")); allok &= (g2.over==-1)
+allok &= check("forzar puerta burgos", ["este", "este", "fuerza puerta"], -1)
+allok &= check("cruzar duero sin babieca", DUERO_FOOT, -1)
+allok &= check("abrir arcas selladas", until("empena arcas") + ["abre arcas"], -1)
+allok &= check("abrir arcas vacias", until("llena arcas") + ["abre arcas"], 0)
+allok &= check("beber del pozo sin purgar", until("echa reliquia") + ["bebe pozo"], -1)
+allok &= check("bucar sin cenir tizona", until("cine tizona") + ["vence bucar"], -1)
+allok &= check("retar sin espadas", until("exige espadas") + ["reta infantes"], -1)
 print("\nALL CHECKS PASSED" if (res==1 and allok) else "\nSOME CHECKS FAILED")
+if not allok: raise AssertionError("lose-condition checks failed")

@@ -1,947 +1,889 @@
 > lee carta
 [vivar, solar del cid   honra 0/7]
-  tu casa, vacia, el hogar frio.
-  una corneja: mal aguero. partes.
+  el hogar, frio. las perchas, vacias.
+  grazna una corneja. abajo relincha
+  babieca. al este queda burgos.
   --
-  lees el bando: destierro en nueve
-  dias. la injusticia te quema, mas
-  partes con honra.
+  por orden del rey, en nueve dias
+  dejaras castilla. la cera lleva el
+  sello de alfonso.
   ves: manto carta
 
 > coge manto
 [vivar, solar del cid   honra 0/7]
-  tu casa, vacia, el hogar frio.
-  una corneja: mal aguero. partes.
+  el hogar, frio. las perchas, vacias.
+  grazna una corneja. abajo relincha
+  babieca. al este queda burgos.
   --
   coges manto.
   ves: carta
 
 > mira corneja
 [vivar, solar del cid   honra 0/7]
-  tu casa, vacia, el hogar frio.
-  una corneja: mal aguero. partes.
+  el hogar, frio. las perchas, vacias.
+  grazna una corneja. abajo relincha
+  babieca. al este queda burgos.
   --
-  la corneja grazna a tu diestra al
-  salir, a la siniestra al entrar en
-  burgos. mal aguero, dicen los
-  viejos.
+  a la diestra al salir de vivar. a la
+  siniestra al entrar en burgos. mal
+  aguero.
   ves: carta
 
 > baja
 [establos de vivar   honra 0/7]
-  cuadra umbria. en el pesebre,
-  babieca, tu bayo de mil batallas.
+  en la cuadra, babieca golpea el
+  suelo. conoce el paso de su amo.
   --
   (vas a establos de vivar)
   ves: babieca silla
 
 > coge silla
 [establos de vivar   honra 0/7]
-  cuadra umbria. en el pesebre,
-  babieca, tu bayo de mil batallas.
+  en la cuadra, babieca golpea el
+  suelo. conoce el paso de su amo.
   --
   coges silla.
   ves: babieca
 
 > monta babieca
 [establos de vivar   honra 0/7]
-  cuadra umbria. en el pesebre,
-  babieca, tu bayo de mil batallas.
+  en la cuadra, babieca golpea el
+  suelo. conoce el paso de su amo.
   --
-  ensillas y montas a babieca. el bayo
-  relincha de gozo. ahora eres el cid
-  a caballo, y nada te ataja.
+  aprietas la cincha y montas. babieca
+  hoza la tierra. ahora, a burgos!
   ves: babieca
 
 > sube
 [vivar, solar del cid   honra 0/7]
-  tu casa, vacia, el hogar frio.
-  una corneja: mal aguero. partes.
+  el hogar, frio. las perchas, vacias.
+  grazna una corneja. abajo relincha
+  babieca. al este queda burgos.
   --
   (vas a vivar, solar del cid)
   ves: carta
 
 > este
 [camino de burgos   honra 0/7]
-  camino a burgos. las gentes lloran:
+  desde las ventanas te ven partir.
   dios, que buen vassallo!
   --
   (vas a camino de burgos)
 
 > este
 [puerta de burgos   honra 0/7]
-  burgos cerrada so pena de los ojos.
-  tu ensena ondea. sale una nina.
-  quien la fuerce pierde la honra.
+  burgos te cierra sus puertas. sale
+  una nina. si fuerzas la entrada,
+  pierdes la honra.
   --
   (vas a puerta de burgos)
   ves: ensena
 
 > mira nina
 [puerta de burgos   honra 0/7]
-  burgos cerrada so pena de los ojos.
-  tu ensena ondea. sale una nina.
-  quien la fuerce pierde la honra.
+  burgos te cierra sus puertas. sale
+  una nina. si fuerzas la entrada,
+  pierdes la honra.
   --
-  la nina de nueve anos te habla: cid,
-  el rey nos veda acogerte so pena de
-  los ojos. id, y dios os valga.
-  lloras y partes.
+  la nina tiene nueve anos. cid, el
+  rey nos veda acogerte so pena de los
+  ojos. id, y dios os valga.
   ves: ensena
 
 > coge ensena
 [puerta de burgos   honra 0/7]
-  burgos cerrada so pena de los ojos.
-  tu ensena ondea. sale una nina.
-  quien la fuerce pierde la honra.
+  burgos te cierra sus puertas. sale
+  una nina. si fuerzas la entrada,
+  pierdes la honra.
   --
   coges ensena.
 
 > este
 [plaza de burgos   honra 0/7]
-  la plaza, hostil. solo antolinez
-  se acerca con pan y un ardid.
+  nadie te mira a los ojos. solo
+  martin antolinez se acerca con pan
+  y un ardid.
   --
   (vas a plaza de burgos)
   ves: pan vino
 
 > mira antolinez
 [plaza de burgos   honra 0/7]
-  la plaza, hostil. solo antolinez
-  se acerca con pan y un ardid.
+  nadie te mira a los ojos. solo
+  martin antolinez se acerca con pan
+  y un ardid.
   --
-  antolinez te ensena el ardid: llena
-  dos arcas de arena, sellalas como
-  oro y empenalas a raquel e vidas por
-  marcos.
+  antolinez murmura: llena de arena
+  las arcas, sellalas como oro y
+  empenalas a raquel e vidas.
   ves: pan vino
 
 > sur
 [glera del arlanzon   honra 0/7]
-  el arenal del arlanzon. arena fina
-  en monton: buen lugar de ardid.
+  en la glera del arlanzon, un sauce
+  hunde las raices en arena suelta.
   --
   (vas a glera del arlanzon)
   ves: arena tienda
 
 > coge arena
 [glera del arlanzon   honra 0/7]
-  el arenal del arlanzon. arena fina
-  en monton: buen lugar de ardid.
+  en la glera del arlanzon, un sauce
+  hunde las raices en arena suelta.
   --
   coges arena.
   ves: tienda
 
 > cava
 [glera del arlanzon   honra 1/7]
-  el arenal del arlanzon. arena fina
-  en monton: buen lugar de ardid.
+  en la glera del arlanzon, un sauce
+  hunde las raices en arena suelta.
   --
-  cavas en la arena y bajo el sauce
-  hallas una moneda de oro visigoda.
-  guino secreto al heredero de los
-  godos!
+  cavas bajo el sauce. entre dos
+  raices asoma el perfil de un rey
+  godo. una moneda de oro!
   ves: tienda
 
 > oeste
 [casa de raquel e vidas   honra 1/7]
-  raquel e vidas cuentan oro.
-  dos arcas de roble, vacias, esperan.
+  raquel e vidas cuentan marcos.
+  si abres las arcas selladas,
+  te perdera el engano.
   --
   (vas a casa de raquel e vidas)
   ves: arcas
 
 > llena arcas
 [casa de raquel e vidas   honra 1/7]
-  raquel e vidas cuentan oro.
-  dos arcas de roble, vacias, esperan.
+  raquel e vidas cuentan marcos.
+  si abres las arcas selladas,
+  te perdera el engano.
   --
-  llenas las dos arcas de arena hasta
-  los bordes. pesan como si fueran de
-  oro macizo.
+  llenas las arcas de arena. apenas
+  puedes levantar una.
   ves: arcas
 
 > sella arcas
 [casa de raquel e vidas   honra 1/7]
-  raquel e vidas cuentan oro.
-  dos arcas de roble, vacias, esperan.
+  raquel e vidas cuentan marcos.
+  si abres las arcas selladas,
+  te perdera el engano.
   --
-  sellas y clavas las arcas. nadie
-  diria que no guardan un tesoro. el
-  ardid esta listo.
+  un clavo. otro. derrites la cera y
+  sellas las arcas. no las abras!
   ves: arcas
 
 > empena arcas
 [casa de raquel e vidas   honra 1/7]
-  raquel e vidas cuentan oro.
-  dos arcas de roble, vacias, esperan.
+  raquel e vidas cuentan marcos.
+  si abres las arcas selladas,
+  te perdera el engano.
   --
-  raquel e vidas prestan seiscientos
-  marcos sobre las arcas, y aun un
-  manto. juran no abrirlas en un anno.
-  tienes oro!
+  seiscientos marcos de oro. raquel e
+  vidas juran no abrir las arcas en un
+  anno. rumbo a cardena!
   ves: arcas
 
 > este
 [glera del arlanzon   honra 1/7]
-  el arenal del arlanzon. arena fina
-  en monton: buen lugar de ardid.
+  en la glera del arlanzon, un sauce
+  hunde las raices en arena suelta.
   --
   (vas a glera del arlanzon)
   ves: tienda
 
 > este
 [san pedro de cardena   honra 1/7]
-  san pedro de cardena. el abad.
-  aqui dejas a jimena y a tus hijas.
+  el abad de cardena guarda a jimena
+  y a tus hijas. falta el oro.
   --
   (vas a san pedro de cardena)
 
 > da oro
 [san pedro de cardena   honra 1/7]
-  san pedro de cardena. el abad.
-  aqui dejas a jimena y a tus hijas.
+  el abad de cardena guarda a jimena
+  y a tus hijas. falta el oro.
   --
-  das los marcos al abad don sancho
-  para dotar el monasterio. jimena y
-  tus hijas quedan a salvo. dios te lo
-  pague.
+  el abad recibe el oro. jimena y tus
+  hijas quedan a salvo en cardena.
 
 > mira jimena
 [san pedro de cardena   honra 1/7]
-  san pedro de cardena. el abad.
-  aqui dejas a jimena y a tus hijas.
+  el abad de cardena guarda a jimena
+  y a tus hijas. falta el oro.
   --
-  jimena llora y reza: merced, cid, en
-  buen hora cinxiestes espada! te
-  abraza como la una de la carne.
+  jimena llora: merced, cid, en buen
+  hora cinxiestes espada! os partis
+  como la una de la carne.
 
 > baja
 [bodega de cardena   honra 1/7]
-  bodega bajo el monasterio. tinajas,
-  grano y herramientas. frescor.
+  bodega de cardena. entre tinajas,
+  grano y aperos de la hueste.
   --
   (vas a bodega de cardena)
   ves: vianda cuerda
 
 > coge cuerda
 [bodega de cardena   honra 1/7]
-  bodega bajo el monasterio. tinajas,
-  grano y herramientas. frescor.
+  bodega de cardena. entre tinajas,
+  grano y aperos de la hueste.
   --
   coges cuerda.
   ves: vianda
 
 > coge vianda
 [bodega de cardena   honra 1/7]
-  bodega bajo el monasterio. tinajas,
-  grano y herramientas. frescor.
+  bodega de cardena. entre tinajas,
+  grano y aperos de la hueste.
   --
   coges vianda.
 
 > sube
 [san pedro de cardena   honra 1/7]
-  san pedro de cardena. el abad.
-  aqui dejas a jimena y a tus hijas.
+  el abad de cardena guarda a jimena
+  y a tus hijas. falta el oro.
   --
   (vas a san pedro de cardena)
 
 > este
 [capilla de cardena   honra 1/7]
-  capilla en penumbra. jimena ora
-  ante un cristo de marfil. cirios.
+  la cera gotea en el altar. jimena
+  reza ante el cristo de marfil.
   --
   (vas a capilla de cardena)
 
 > mira altar
 [capilla de cardena   honra 2/7]
-  capilla en penumbra. jimena ora
-  ante un cristo de marfil. cirios.
+  la cera gotea en el altar. jimena
+  reza ante el cristo de marfil.
   --
   tras el altar hallas una reliquia de
-  san pedro, santa y secreta. su
-  virtud purifica las aguas mas
-  danadas.
+  san pedro. dicen que limpia hasta el
+  agua envenenada.
 
 > oeste
 [san pedro de cardena   honra 2/7]
-  san pedro de cardena. el abad.
-  aqui dejas a jimena y a tus hijas.
+  el abad de cardena guarda a jimena
+  y a tus hijas. falta el oro.
   --
   (vas a san pedro de cardena)
 
 > sur
 [vado del duero   honra 2/7]
-  el ancho duero, raya del reino.
-  mas alla, tierra de moros.
-  sin bayo ni ensena no pases al este.
+  la corriente del duero ruge.
+  cruzar sin babieca o sin ensena
+  es morir.
   --
   (vas a vado del duero)
 
 > duerme
 [vado del duero   honra 3/7]
-  el ancho duero, raya del reino.
-  mas alla, tierra de moros.
-  sin bayo ni ensena no pases al este.
+  la corriente del duero ruge.
+  cruzar sin babieca o sin ensena
+  es morir.
   --
-  duermes y se te aparece el arcangel
-  gabriel: cabalga, cid, que todo te
-  ira bien. despiertas con el alma en
-  vilo.
+  el angel gabriel te habla en suenos:
+  cabalga, cid, que todo te ira bien.
+  despiertas al alba.
 
 > este
 [tierras de frontera   honra 3/7]
-  paramo de frontera. atalayas moras
-  en los cerros. caminos al sol.
+  al norte, castejon. al este,
+  alcocer. aqui espera minaya las
+  parias del botin para el rey.
   --
   (vas a tierras de frontera)
 
 > norte
 [castejon de henares   honra 3/7]
-  castejon duerme al alba. sus puertas
-  se abriran al mercado. minaya
-  espera.
+  al alba un portillo de castejon
+  se abre al mercado.
   --
   (vas a castejon de henares)
 
 > espera
 [castejon de henares   honra 3/7]
-  castejon duerme al alba. sus puertas
-  se abriran al mercado. minaya
-  espera.
+  al alba un portillo de castejon
+  se abre al mercado.
   --
-  esperas al alba, agazapado. las
-  puertas de castejon se abren al
-  mercado, incautas...
+  un carro de heno entra al mercado.
+  los guardias miran al portillo.
+  ahora!
 
 > asalta
 [castejon de henares   honra 3/7]
-  castejon duerme al alba. sus puertas
-  se abriran al mercado. minaya
-  espera.
+  al alba un portillo de castejon
+  se abre al mercado.
   --
-  con la cuerda escalas el muro
-  mientras minaya corre la tierra.
-  castejon cae sin perder un hombre.
-  al botin!
+  echas la cuerda y escalas el muro
+  sin ser visto. castejon cae sin
+  perder un hombre. al botin!
 
 > este
 [botin de castejon   honra 3/7]
-  castejon es tuya. oro, panos, armas.
-  en el corral piafan corceles moros.
+  castejon es tuya. en el corral
+  piafan los caballos.
   --
   (vas a botin de castejon)
   ves: botin
 
 > coge botin
 [botin de castejon   honra 3/7]
-  castejon es tuya. oro, panos, armas.
-  en el corral piafan corceles moros.
+  castejon es tuya. en el corral
+  piafan los caballos.
   --
   coges botin.
 
 > oeste
 [castejon de henares   honra 3/7]
-  castejon duerme al alba. sus puertas
-  se abriran al mercado. minaya
-  espera.
+  al alba un portillo de castejon
+  se abre al mercado.
   --
   (vas a castejon de henares)
 
 > sur
 [tierras de frontera   honra 3/7]
-  paramo de frontera. atalayas moras
-  en los cerros. caminos al sol.
+  al norte, castejon. al este,
+  alcocer. aqui espera minaya las
+  parias del botin para el rey.
   --
   (vas a tierras de frontera)
 
 > este
 [alcocer, ribera del jalon   honra 3/7]
-  alcocer, fuerte villa amurallada.
-  el asalto frontal seria locura.
+  alcocer se alza sobre el jalon.
+  si pudieras atraer a sus hombres
+  fuera del muro...
   --
   (vas a alcocer, ribera del jalon)
 
 > finge
 [alcocer, ribera del jalon   honra 3/7]
-  alcocer, fuerte villa amurallada.
-  el asalto frontal seria locura.
+  alcocer se alza sobre el jalon.
+  si pudieras atraer a sus hombres
+  fuera del muro...
   --
-  finges la huida y levantas el campo.
-  los de alcocer, codiciosos, salen
-  tras de ti dejando abierta la
-  villa...
+  levantas el campo. salen tras de ti
+  hasta los guardias de la puerta...
 
 > asalta
 [alcocer, ribera del jalon   honra 3/7]
-  alcocer, fuerte villa amurallada.
-  el asalto frontal seria locura.
+  alcocer se alza sobre el jalon.
+  si pudieras atraer a sus hombres
+  fuera del muro...
   --
-  vuelves grupas de golpe y asaltas
-  alcocer por sorpresa. la villa es
-  tuya. fariz y galve acuden
-  iracundos.
+  vuelves grupas y entras a galope.
+  alcocer es tuya. al este acuden
+  fariz y galve.
 
 > este
 [campo de fariz y galve   honra 3/7]
-  campo abierto. fariz y galve forman.
-  tres mil contra tus seiscientos.
+  fariz y galve forman en el llano.
+  pero bermudez aguarda tu senal.
   --
   (vas a campo de fariz y galve)
 
 > da ensena
 [campo de fariz y galve   honra 3/7]
-  campo abierto. fariz y galve forman.
-  tres mil contra tus seiscientos.
+  fariz y galve forman en el llano.
+  pero bermudez aguarda tu senal.
   --
-  das la ensena a pero bermudez:
-  tenedla, mas no la metais en lid sin
-  mi mandado. el la clava en las haces
-  moras.
+  das la ensena a pero bermudez. no la
+  metais en lid sin mi mandado!
 
 > ataca
 [campo de fariz y galve   honra 3/7]
-  campo abierto. fariz y galve forman.
-  tres mil contra tus seiscientos.
+  fariz y galve forman en el llano.
+  pero bermudez aguarda tu senal.
   --
-  montado en babieca y con tu ensena
-  al frente, cargas. fariz y galve
-  huyen vencidos! gran botin, y parias
-  para el rey.
+  tu ensena cruza el campo. tras ella,
+  seiscientos jinetes. fariz y galve
+  huyen! vuelve a la frontera y envia
+  las parias.
 
 > oeste
 [alcocer, ribera del jalon   honra 3/7]
-  alcocer, fuerte villa amurallada.
-  el asalto frontal seria locura.
+  alcocer se alza sobre el jalon.
+  si pudieras atraer a sus hombres
+  fuera del muro...
   --
   (vas a alcocer, ribera del jalon)
 
 > oeste
 [tierras de frontera   honra 3/7]
-  paramo de frontera. atalayas moras
-  en los cerros. caminos al sol.
+  al norte, castejon. al este,
+  alcocer. aqui espera minaya las
+  parias del botin para el rey.
   --
   (vas a tierras de frontera)
 
 > envia parias
 [tierras de frontera   honra 3/7]
-  paramo de frontera. atalayas moras
-  en los cerros. caminos al sol.
+  al norte, castejon. al este,
+  alcocer. aqui espera minaya las
+  parias del botin para el rey.
   --
-  envias las parias al rey alfonso por
-  mano de minaya. el favor del rey
-  empieza a tornar hacia ti.
+  minaya lleva a alfonso su parte del
+  botin. ya puedes partir al sur.
 
 > sur
 [pinar de tevar   honra 3/7]
-  el pinar de tevar. el conde
-  berenguer
-  te cerca, soberbio. habra lid.
+  en el pinar de tevar, el conde
+  berenguer te corta el paso.
   --
   (vas a pinar de tevar)
 
 > convida conde
 [pinar de tevar   honra 3/7]
-  el pinar de tevar. el conde
-  berenguer
-  te cerca, soberbio. habra lid.
+  en el pinar de tevar, el conde
+  berenguer te corta el paso.
   --
-  vences al conde berenguer mas lo
-  sueltas con cortesia y le devuelves
-  sus tierras. agradecido, te cede
-  colada!
+  el conde rehusa el pan del vencido.
+  le ofreces el del hombre libre. come
+  y te entrega colada.
 
 > este
 [senda a levante   honra 3/7]
-  senda a levante. huele a azahar
-  y a mar. labradores moros huyen.
-  valencia te aguarda.
+  huele a azahar. labradores moros
+  huyen de tu mesnada.
   --
   (vas a senda a levante)
 
 > convida moros
 [senda a levante   honra 4/7]
-  senda a levante. huele a azahar
-  y a mar. labradores moros huyen.
-  valencia te aguarda.
+  huele a azahar. labradores moros
+  huyen de tu mesnada.
   --
-  labradores moros huyen de tu hueste.
-  el cid los ampara: quedad en paz,
-  que conmigo nada perdereis. moros y
-  cristianos te bendicen.
+  compartes tu pan. quedad en paz, que
+  conmigo nada perdereis. los
+  labradores vuelven a sus campos.
 
 > este
 [huerta de valencia   honra 4/7]
-  la huerta, vergel de palmas. un pozo
-  de marmol. dicen que el agua es
-  mala.
+  la huerta. un pozo de marmol.
+  dicen que su agua mata.
   --
   (vas a huerta de valencia)
   ves: cidra
 
 > echa reliquia
 [huerta de valencia   honra 4/7]
-  la huerta, vergel de palmas. un pozo
-  de marmol. dicen que el agua es
-  mala.
+  la huerta. un pozo de marmol.
+  dicen que su agua mata.
   --
-  echas la reliquia de san pedro al
-  pozo y el agua se aclara, dulce y
-  sana. el cerco tendra de beber.
+  la reliquia se hunde. el agua vuelve
+  a ser clara y dulce.
   ves: cidra
 
 > este
 [murallas de valencia   honra 4/7]
-  las murallas de valencia, altas
-  y blancas. un cerco las rinde.
+  valencia tras sus altos muros.
+  un cerco largo rendira la plaza.
   --
   (vas a murallas de valencia)
 
 > asalta
 [murallas de valencia   honra 4/7]
-  las murallas de valencia, altas
-  y blancas. un cerco las rinde.
+  valencia tras sus altos muros.
+  un cerco largo rendira la plaza.
   --
-  asedias valencia mes tras mes hasta
-  que el hambre la rinde. pero
-  bermudez clava tu ensena en la
-  torre. valencia es tuya, cid!
+  pasan los meses. una manana tu
+  pendon ondea sobre la torre.
+  valencia es tuya, cid!
 
 > oeste
 [huerta de valencia   honra 4/7]
-  la huerta, vergel de palmas. un pozo
-  de marmol. dicen que el agua es
-  mala.
+  la huerta. un pozo de marmol.
+  dicen que su agua mata.
   --
   (vas a huerta de valencia)
   ves: cidra
 
 > norte
 [real del cid   honra 4/7]
-  el real del cid, mar de tiendas.
-  minaya vuelve con nuevas del rey.
-  la hueste aguarda vianda.
+  tiendas al viento. minaya trae
+  nuevas del rey. la hueste pide pan.
   --
   (vas a real del cid)
 
 > da vianda
 [real del cid   honra 5/7]
-  el real del cid, mar de tiendas.
-  minaya vuelve con nuevas del rey.
-  la hueste aguarda vianda.
+  tiendas al viento. minaya trae
+  nuevas del rey. la hueste pide pan.
   --
-  repartes la vianda entre la hueste.
-  comen y bendicen al cid: en buen
-  hora nascio! te siguen al cerco con
-  nuevo brio.
+  repartes la vianda. de tienda en
+  tienda se oye: en buen hora nascio!
 
 > mira minaya
 [real del cid   honra 5/7]
-  el real del cid, mar de tiendas.
-  minaya vuelve con nuevas del rey.
-  la hueste aguarda vianda.
+  tiendas al viento. minaya trae
+  nuevas del rey. la hueste pide pan.
   --
-  minaya vuelve de castilla: el rey,
-  ablandado por las parias, concede
-  salvoconducto para traer a tu
-  familia a valencia.
+  minaya trae el sello de alfonso! con
+  este salvoconducto, jimena y tus
+  hijas podran venir.
 
 > sur
 [huerta de valencia   honra 5/7]
-  la huerta, vergel de palmas. un pozo
-  de marmol. dicen que el agua es
-  mala.
+  la huerta. un pozo de marmol.
+  dicen que su agua mata.
   --
   (vas a huerta de valencia)
   ves: cidra
 
 > este
 [murallas de valencia   honra 5/7]
-  las murallas de valencia, altas
-  y blancas. un cerco las rinde.
+  valencia tras sus altos muros.
+  un cerco largo rendira la plaza.
   --
   (vas a murallas de valencia)
 
 > este
 [alcazar de valencia   honra 5/7]
-  el alcazar, ya tuyo.
-  del mirador se ve la mar.
-  un leon dormita en su jaula.
+  desde el mirador se ve la mar.
+  junto al escano, la jaula del leon.
   --
   (vas a alcazar de valencia)
 
 > asoma mirador
 [alcazar de valencia   honra 5/7]
-  el alcazar, ya tuyo.
-  del mirador se ve la mar.
-  un leon dormita en su jaula.
+  desde el mirador se ve la mar.
+  junto al escano, la jaula del leon.
   --
-  desde el mirador ves llegar a jimena
-  y a tus hijas. a vos, mugier
-  ondrada, valencia por morada! lloras
-  de gozo.
+  dos ninas corren por la calzada.
+  tras ellas, jimena! a vos, mugier
+  ondrada, valencia por morada!
 
 > norte
 [camara de las hijas   honra 5/7]
-  camara de elvira y sol. arcas y
-  un manto de bodas de oro. risas.
+  camara de elvira y sol.
+  entre risas se habla de bodas.
   --
   (vas a camara de las hijas)
   ves: gala
 
 > coge gala
 [camara de las hijas   honra 5/7]
-  camara de elvira y sol. arcas y
-  un manto de bodas de oro. risas.
+  camara de elvira y sol.
+  entre risas se habla de bodas.
   --
   coges gala.
 
 > sur
 [alcazar de valencia   honra 5/7]
-  el alcazar, ya tuyo.
-  del mirador se ve la mar.
-  un leon dormita en su jaula.
+  desde el mirador se ve la mar.
+  junto al escano, la jaula del leon.
   --
   (vas a alcazar de valencia)
 
 > abajo
 [tesoro del alcazar   honra 5/7]
-  el tesoro del alcazar. arcas, un
-  atril, y en la pared: tizona!
+  el tesoro del alcazar. un atril,
+  arcas y un tahali en la pared.
   --
   (vas a tesoro del alcazar)
   ves: tizona
 
 > coge tizona
 [tesoro del alcazar   honra 5/7]
-  el tesoro del alcazar. arcas, un
-  atril, y en la pared: tizona!
+  el tesoro del alcazar. un atril,
+  arcas y un tahali en la pared.
   --
   coges tizona.
 
 > mueve atril
 [tesoro del alcazar   honra 6/7]
-  el tesoro del alcazar. arcas, un
-  atril, y en la pared: tizona!
+  el tesoro del alcazar. un atril,
+  arcas y un tahali en la pared.
   --
-  mueves el atril y tras el hallas una
-  corona votiva visigoda, de oro y
-  esmeraldas. tesoro secreto!
+  el atril raspa la losa. detras
+  brilla una corona votiva de los
+  godos, de oro y esmeraldas!
 
 > sube
 [alcazar de valencia   honra 6/7]
-  el alcazar, ya tuyo.
-  del mirador se ve la mar.
-  un leon dormita en su jaula.
+  desde el mirador se ve la mar.
+  junto al escano, la jaula del leon.
   --
   (vas a alcazar de valencia)
 
 > este
 [playa de valencia   honra 6/7]
-  la playa. velas en el horizonte:
-  la flota de bucar viene a vengarse.
+  la playa. velas en el horizonte.
+  la flota de bucar.
   --
   (vas a playa de valencia)
 
 > mira flota
 [playa de valencia   honra 6/7]
-  la playa. velas en el horizonte:
-  la flota de bucar viene a vengarse.
+  la playa. velas en el horizonte.
+  la flota de bucar.
   --
-  las velas de bucar cubren la mar:
-  cincuenta mil vienen a cobrar
-  valencia. el cid no tiembla aprieta
-  el puno sobre tizona.
+  cincuenta mil vienen por valencia.
+  ni un palmo de mar entre sus velas.
 
 > este
 [batalla contra bucar   honra 6/7]
-  playa erizada de tiendas moras.
-  bucar te reta. jeronimo pide lid.
-  sin espada cennida no hay victoria.
+  en la playa te reta bucar. el
+  obispo jeronimo pide lid. si luchas
+  sin cenir tizona, moriras.
   --
   (vas a batalla contra bucar)
 
 > mira jeronimo
 [batalla contra bucar   honra 6/7]
-  playa erizada de tiendas moras.
-  bucar te reta. jeronimo pide lid.
-  sin espada cennida no hay victoria.
+  en la playa te reta bucar. el
+  obispo jeronimo pide lid. si luchas
+  sin cenir tizona, moriras.
   --
-  el obispo don jeronimo te pide la
-  primera herida: esta lid yo la
-  quiero por mi alma! y bendice a la
-  hueste.
+  don jeronimo pide el primer lance:
+  esta lid yo la quiero por mi alma!
 
 > cine tizona
 [batalla contra bucar   honra 6/7]
-  playa erizada de tiendas moras.
-  bucar te reta. jeronimo pide lid.
-  sin espada cennida no hay victoria.
+  en la playa te reta bucar. el
+  obispo jeronimo pide lid. si luchas
+  sin cenir tizona, moriras.
   --
-  cines tizona al cinto. su hoja
-  arroja lumbre. ahora si: que venga
-  bucar.
+  cines tizona. la hoja arroja lumbre.
+  que venga bucar!
 
 > vence bucar
 [batalla contra bucar   honra 6/7]
-  playa erizada de tiendas moras.
-  bucar te reta. jeronimo pide lid.
-  sin espada cennida no hay victoria.
+  en la playa te reta bucar. el
+  obispo jeronimo pide lid. si luchas
+  sin cenir tizona, moriras.
   --
-  con tizona en mano y babieca al
-  galope: tornate, bucar! lo derribas
-  y le ganas tizon, y su pabellon de
-  oro y seda. la cimitarra sera don
-  para el rey.
+  tornate, bucar! lo alcanzas junto al
+  mar. ganas su cimitarra y su
+  pabellon. lleva los dones al rey.
 
 > este
 [vega del tajo y bodas   honra 6/7]
-  la vega del tajo. el rey alfonso
-  te perdona y pide a tus hijas.
+  el rey alfonso recibe a tu hueste.
+  se habla de perdon y de bodas.
   --
   (vas a vega del tajo y bodas)
 
 > da dones
 [vega del tajo y bodas   honra 6/7]
-  la vega del tajo. el rey alfonso
-  te perdona y pide a tus hijas.
+  el rey alfonso recibe a tu hueste.
+  se habla de perdon y de bodas.
   --
-  presentas al rey la cimitarra de
-  bucar. alfonso, contento, te otorga
-  su perdon entero. eres su vassallo y
-  su amigo.
+  entregas la cimitarra. alfonso te
+  abre los brazos. te perdona!
 
 > casa hijas
 [vega del tajo y bodas   honra 6/7]
-  la vega del tajo. el rey alfonso
-  te perdona y pide a tus hijas.
+  el rey alfonso recibe a tu hueste.
+  se habla de perdon y de bodas.
   --
-  casas a elvira y a sol con los
-  infantes, y das el manto de bodas.
-  corre nueva: el leon del alcazar
-  anda suelto! ojala no lo lamentes...
+  elvira y sol se casan con los
+  infantes. en plena fiesta llega un
+  jinete: el leon del alcazar anda
+  suelto!
 
 > oeste
 [batalla contra bucar   honra 6/7]
-  playa erizada de tiendas moras.
-  bucar te reta. jeronimo pide lid.
-  sin espada cennida no hay victoria.
+  en la playa te reta bucar. el
+  obispo jeronimo pide lid. si luchas
+  sin cenir tizona, moriras.
   --
   (vas a batalla contra bucar)
 
 > oeste
 [playa de valencia   honra 6/7]
-  la playa. velas en el horizonte:
-  la flota de bucar viene a vengarse.
+  la playa. velas en el horizonte.
+  la flota de bucar.
   --
   (vas a playa de valencia)
 
 > oeste
 [alcazar de valencia   honra 6/7]
-  el alcazar, ya tuyo.
-  del mirador se ve la mar.
-  un leon dormita en su jaula.
+  desde el mirador se ve la mar.
+  junto al escano, la jaula del leon.
   --
   (vas a alcazar de valencia)
 
 > doma leon
 [alcazar de valencia   honra 7/7]
-  el alcazar, ya tuyo.
-  del mirador se ve la mar.
-  un leon dormita en su jaula.
+  desde el mirador se ve la mar.
+  junto al escano, la jaula del leon.
   --
-  te alzas sin armas, tomas al leon
-  por la melena y lo llevas manso a la
-  jaula. la corte se maravilla. los
-  infantes, blancos de verguenza, no
-  lo olvidaran.
+  le tomas la melena. baja la cabeza y
+  te sigue hasta la jaula. todos rien
+  al ver salir a los infantes. ellos
+  no lo olvidaran.
 
 > este
 [playa de valencia   honra 7/7]
-  la playa. velas en el horizonte:
-  la flota de bucar viene a vengarse.
+  la playa. velas en el horizonte.
+  la flota de bucar.
   --
   (vas a playa de valencia)
 
 > este
 [batalla contra bucar   honra 7/7]
-  playa erizada de tiendas moras.
-  bucar te reta. jeronimo pide lid.
-  sin espada cennida no hay victoria.
+  en la playa te reta bucar. el
+  obispo jeronimo pide lid. si luchas
+  sin cenir tizona, moriras.
   --
   (vas a batalla contra bucar)
 
 > este
 [vega del tajo y bodas   honra 7/7]
-  la vega del tajo. el rey alfonso
-  te perdona y pide a tus hijas.
+  el rey alfonso recibe a tu hueste.
+  se habla de perdon y de bodas.
   --
   (vas a vega del tajo y bodas)
 
 > este
 [robledo de corpes   honra 7/7]
-  el robledo de corpes, oscuro.
-  afrentaron a tus hijas, jirones.
+  robledo de corpes. una huella de
+  sangre baja hasta la fuente.
   --
   (vas a robledo de corpes)
   ves: jirones cinchas
 
 > coge jirones
 [robledo de corpes   honra 7/7]
-  el robledo de corpes, oscuro.
-  afrentaron a tus hijas, jirones.
+  robledo de corpes. una huella de
+  sangre baja hasta la fuente.
   --
   coges jirones.
   ves: cinchas
 
 > coge cinchas
 [robledo de corpes   honra 7/7]
-  el robledo de corpes, oscuro.
-  afrentaron a tus hijas, jirones.
+  robledo de corpes. una huella de
+  sangre baja hasta la fuente.
   --
   coges cinchas.
 
 > abajo
 [fuente de corpes   honra 7/7]
-  una fuente en lo hondo del robledo.
-  alli yacen elvira y sol, sin
-  sentido.
+  al pie de una fuente yacen tus
+  hijas, elvira y sol.
   --
   (vas a fuente de corpes)
   ves: agua
 
 > coge agua
 [fuente de corpes   honra 7/7]
-  una fuente en lo hondo del robledo.
-  alli yacen elvira y sol, sin
-  sentido.
+  al pie de una fuente yacen tus
+  hijas, elvira y sol.
   --
   coges agua.
 
 > socorre hijas
 [fuente de corpes   honra 7/7]
-  una fuente en lo hondo del robledo.
-  alli yacen elvira y sol, sin
-  sentido.
+  al pie de una fuente yacen tus
+  hijas, elvira y sol.
   --
-  socorres a tiempo a tus hijas y con
-  el agua de la fuente vuelven en si.
-  felez munoz las pone a salvo.
+  mojas sus labios. elvira abre los
+  ojos. sol te aprieta la mano.
   viviran, y veran justicia.
 
 > sube
 [robledo de corpes   honra 7/7]
-  el robledo de corpes, oscuro.
-  afrentaron a tus hijas, jirones.
+  robledo de corpes. una huella de
+  sangre baja hasta la fuente.
   --
   (vas a robledo de corpes)
 
 > este
 [cortes de toledo   honra 7/7]
-  cortes de toledo. el rey preside.
-  alli, palidos, los infantes de
-  carrion.
+  cortes de toledo. los infantes
+  palidecen. retarlos sin recobrar
+  las espadas te costara la honra.
   --
   (vas a cortes de toledo)
 
 > ata barba
 [cortes de toledo   honra 7/7]
-  cortes de toledo. el rey preside.
-  alli, palidos, los infantes de
-  carrion.
+  cortes de toledo. los infantes
+  palidecen. retarlos sin recobrar
+  las espadas te costara la honra.
   --
   atas tu barba con un cordon. por
   aquesta barba que nadie no messo!
-  asi entras a las cortes, intocado y
-  firme.
 
 > exige espadas
 [cortes de toledo   honra 7/7]
-  cortes de toledo. el rey preside.
-  alli, palidos, los infantes de
-  carrion.
+  cortes de toledo. los infantes
+  palidecen. retarlos sin recobrar
+  las espadas te costara la honra.
   --
-  exiges en justicia tizona y colada,
-  que diste a los infantes. el rey
-  manda que te las devuelvan. recobras
-  tus espadas!
+  dejas las cinchas ante el rey. a tu
+  demanda, los infantes devuelven
+  tizona y colada.
 
 > muestra jirones
 [cortes de toledo   honra 7/7]
-  cortes de toledo. el rey preside.
-  alli, palidos, los infantes de
-  carrion.
+  cortes de toledo. los infantes
+  palidecen. retarlos sin recobrar
+  las espadas te costara la honra.
   --
-  muestras a las cortes el manto roto
-  y las cinchas. un murmullo de horror
-  recorre la sala. la afrenta queda
-  probada.
+  alzas los jirones. ni una voz en la
+  sala. la afrenta queda probada.
 
 > reta infantes
 [cortes de toledo   honra 7/7]
-  cortes de toledo. el rey preside.
-  alli, palidos, los infantes de
-  carrion.
+  cortes de toledo. los infantes
+  palidecen. retarlos sin recobrar
+  las espadas te costara la honra.
   --
-  retas a riepto a los infantes de
-  carrion. pero bermudez, antolinez y
-  muno gustioz seran tus campeones. al
+  retas a los infantes. dan un paso al
+  frente pero, martin y muno. al
   palenque!
 
 > sube
 [palenque de los duelos   honra 7/7]
-  el palenque de carrion.
-  tus campeones contra los traidores.
-  lidia por tu honra.
+  los campeones te tienden las manos.
+  enfrente, los de carrion.
   --
   (vas a palenque de los duelos)
 
 > da tizona
 [palenque de los duelos   honra 7/7]
-  el palenque de carrion.
-  tus campeones contra los traidores.
-  lidia por tu honra.
+  los campeones te tienden las manos.
+  enfrente, los de carrion.
   --
-  das tizona a pero bermudez. con ella
-  derribara a fernando, que clamara
-  vencido.
+  pero bermudez recibe tizona y mira a
+  fernando.
 
 > da colada
 [palenque de los duelos   honra 7/7]
-  el palenque de carrion.
-  tus campeones contra los traidores.
-  lidia por tu honra.
+  los campeones te tienden las manos.
+  enfrente, los de carrion.
   --
-  das colada a martin antolinez. con
-  ella derribara a diego gonzalez en
-  el palenque.
+  das colada a martin antolinez. diego
+  retrocede un paso.
 
 > lidia
 [palenque de los duelos   honra 7/7]
-  el palenque de carrion.
-  tus campeones contra los traidores.
-  lidia por tu honra.
+  los campeones te tienden las manos.
+  enfrente, los de carrion.
   --
-  tus tres campeones vencen: pero a
-  fernando, antolinez a diego, muno a
-  asur. los de carrion quedan por
-  traidores. tu honra resplandece!
+  pero vence a fernando, martin a
+  diego y muno a asur. los de carrion
+  quedan por traidores. tu honra
+  resplandece!
 
 > este
 [triunfo del campeador   honra 7/7]
-  valencia engalanada. tus hijas casan
-  con navarra y aragon. triunfo, cid!
+  valencia en fiesta. navarra y
+  aragon piden la mano de tus hijas.
   --
   (vas a triunfo del campeador)
 
 > acepta
 [triunfo del campeador   honra 7/7]
-  valencia engalanada. tus hijas casan
-  con navarra y aragon. triunfo, cid!
+  valencia en fiesta. navarra y
+  aragon piden la mano de tus hijas.
   --
-  aceptas las nuevas bodas: tus hijas,
-  antes afrentadas, casan con navarra
-  y aragon, y seran reinas. victoria,
-  campeador!
+  aceptas las bodas. elvira y sol
+  seran reinas. victoria, campeador!
 
 *** VICTORIA ***

@@ -34,8 +34,8 @@ def emu_load(g, s): g.rm, g.fl, g.il, g.gw = s[0], list(s[1]), dict(s[2]), s[3]
 # times to answer it was a quarter of the runtime.
 SIM_OVER = {-1: 'LOSE', 1: 'WIN', 0: 'OK'}
 EMU_OVER = {2: 'LOSE', 1: 'WIN', 0: 'OK'}
-# fl% is DIMmed to 31 in the BASIC, so a flag above that would be a spec bug.
-MAXFLAG = 31
+# fl% is DIMmed to S.MAXFLAG in the BASIC, so a flag above that would be a spec bug.
+MAXFLAG = S.MAXFLAG
 assert max([0] + [f for r in S.R for f in r["need"] + r["forbid"] + r["setf"]]
            + [f for g in S.GATE.values() for f in g["needf"]]) <= MAXFLAG
 FLAGS = range(1, MAXFLAG + 1)
