@@ -6,6 +6,8 @@ Una aventura conversacional en castellano para **Commodore 64 y Commodore 128**.
 
 ![El Cid ante el amanecer](docs/title.png) ![La puerta de Burgos](docs/room04.png)
 
+[Vídeo de la partida](media/el-cid-burgos.mp4) · [Tema de portada](media/portada.mp3) · [Galería y material para la web](media/)
+
 ## Elige tu máquina
 
 | Equipo | Juego | Arranque |
