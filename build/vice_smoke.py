@@ -11,12 +11,15 @@ dependencies. With the GTK3 build -console works without a desktop or Xvfb.
     python build/vice_smoke.py --sides --full
 
 Uses a fresh disk copy per run. --full checks every room transition and
-honour point on the legendary path, then the ending and replay. Screenshots
-are the emulator's own indexed frame and palette, including any overlays.
+honour point on the legendary path, then the ending and replay. Leyenda
+follows native/tools/rutas.json and reads the screen to fight its lances.
+Screenshots are the emulator's own indexed frame and palette, including any
+overlays.
 """
 import argparse
 import contextlib
 import io
+import json
 from pathlib import Path
 import re
 import shutil
@@ -36,8 +39,26 @@ with contextlib.redirect_stdout(io.StringIO()):
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "native"))
 from luces import animation
+from font import charset, encode
+import gesta
 
 PATH = [cmd.strip() for cmd in cidsim.CRITPATH if cmd.strip()]
+ROUTES = json.loads((ROOT / "native" / "tools" / "rutas.json").read_text("utf8"))
+
+# States at $03f0.
+TITLE, PROMPT, OVER, NO_DISK, CREDITS, LANCE, PAGE = 0xab, 0xac, 0xad, 0xae, 0xaf, 0xb0, 0xb1
+FONT = bytes(charset())
+GLYPHS = {FONT[8*i:8*i+8]: i for i in range(143, 31, -1)}
+
+
+def flat(text):
+    return b" ".join(encode(text).split())
+
+
+# What the field looks like -> the order it asks for.
+ORDERS = [(flat(see), str(order + 1)) for lance in gesta.LANCES
+          for beat in lance["beats"] for see, order, *_ in beat]
+SECRETS = [(flat(see), order + "\r") for see, order in ROUTES["ocultas"].items()]
 
 
 def png_chunk(name, data):
@@ -134,8 +155,15 @@ class Monitor:
             bank = 4 if self.c128 else 1
             bitmap = self.memory(0xe000, 5120, bank)
             matrix = self.memory(0xc000, 640, bank)
-            if bitmap + matrix != vic:
-                raise RuntimeError(f"{name}: bitmap or colour matrix differs from scene {scene}")
+            if bitmap + self.memory(0xbc00, 640, bank) != vic:
+                raise RuntimeError(f"{name}: bitmap or colours differ from scene {scene}")
+            # By night or in memory each ink becomes another one, the same
+            # over the whole picture.
+            inks = {}
+            for here, source in zip(matrix, vic[5120:]):
+                for ink, original in ((here >> 4, source >> 4), (here & 15, source & 15)):
+                    if inks.setdefault(original, ink) != ink:
+                        raise RuntimeError(f"{name}: unevenly painted scene {scene}")
             # Each slot in RAM 1 must also restore the matching choreography.
             script = animation(scene)
             if self.memory(0xbe80, 128, bank) != script:
@@ -149,7 +177,7 @@ class Monitor:
             expected = bytearray()
             for y in range(128):
                 for cell in range((y // 8)*40, (y // 8)*40 + 40):
-                    pair = vic[5120 + cell]
+                    pair = matrix[cell]
                     bits = vic[8*cell + y % 8]
                     for bit in range(7, -1, -1):
                         expected.append(pair >> 4 if bits & (1 << bit) else pair & 15)
@@ -172,8 +200,9 @@ class Monitor:
         # The binary protocol has no disk attach command. VICE's text
         # monitor accepts it while the machine resumes from a binary pause.
         self.tick()
+        self.side ^= 1
         with socket.create_connection(self.console, timeout=5) as sock:
-            sock.sendall(f'attach "{self.side_b.as_posix()}" 8\n'.encode())
+            sock.sendall(f'attach "{self.disks[self.side].as_posix()}" 8\n'.encode())
             reply = b""
             while reply.count(b"(C:$") < 2:
                 chunk = sock.recv(1024)
@@ -184,9 +213,7 @@ class Monitor:
                 raise RuntimeError(reply)
             sock.sendall(b"x\n")
         time.sleep(0.1)
-        self.keys("\r")
-        self.swapped = True
-        print("Swapped to side B in drive 8", flush=True)
+        print(f"Side {'AB'[self.side]} in drive 8", flush=True)
 
     def wait(self, label, check, timeout=60):
         deadline = time.monotonic() + timeout
@@ -214,7 +241,7 @@ def machine(c128, disk, ntsc, cart=False, sides=False):
         host, port = binary.getsockname()
         text_port = console.getsockname()[1]
     with tempfile.TemporaryDirectory(prefix="cid-vice-") as tmp:
-        copy = shutil.copyfile(disk, Path(tmp) / disk.name)
+        copy = Path(shutil.copyfile(disk, Path(tmp) / disk.name))
         drive = "1581" if disk.suffix == ".d81" else "1571" if c128 else "1541"
         args = ["x128" if c128 else "x64sc", "-default", "-console", "+sound",
                 "-ntsc" if ntsc else "-pal", "-warp", "-drive8type", drive,
@@ -226,7 +253,7 @@ def machine(c128, disk, ntsc, cart=False, sides=False):
             args.extend(["+easyflashcrtwrite", "-cartcrt", str(crt)])
         if sides:
             side_b = disk.with_name(disk.name.replace("-a.", "-b."))
-            side_b = shutil.copyfile(side_b, Path(tmp) / side_b.name)
+            side_b = Path(shutil.copyfile(side_b, Path(tmp) / side_b.name))
             args.extend(["-remotemonitor", "-remotemonitoraddress", f"ip4://{host}:{text_port}"])
         with tempfile.TemporaryFile() as log:
             p = subprocess.Popen(args, stdout=log, stderr=log,
@@ -245,10 +272,10 @@ def machine(c128, disk, ntsc, cart=False, sides=False):
                 with sock:
                     sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
                     monitor = Monitor(sock, c128)
-                    monitor.cart, monitor.sides, monitor.swapped = cart, sides, False
+                    monitor.cart, monitor.sides, monitor.side = cart, sides, 0
                     if sides:
                         monitor.console = (host, text_port)
-                        monitor.side_b = side_b
+                        monitor.disks = copy, side_b
                     yield monitor
             finally:
                 if p.poll() is None:
@@ -359,21 +386,47 @@ class Classic:
 
 class Native:
     """The native engine publishes its input state at $03f0..$03f5."""
-    def __init__(self, v, out):
+    def __init__(self, v, out, secrets=True):
         self.v, self.out = v, out
+        self.bank = 4 if v.c128 else 1
+        self.orders = (SECRETS if secrets else []) + ORDERS
+        self.extras, self.beats = set(), 0
 
-    def state(self, label, state, previous=None):
-        def ready(s, l, ram):
-            return ((ram[0x3f0] == state and ram[0x3f4] != previous) or ram[0x3f0] == 0xae)
-        _, ram = self.v.wait(label, ready)
-        if ram[0x3f0] == 0xae:
-            if not self.v.sides or self.v.swapped:
-                raise RuntimeError(f"{label}: unexpected missing art prompt")
-            self.v.capture(self.out, "swap")
-            self.v.swap()
-            _, ram = self.v.wait(label, ready)
-            if ram[0x3f0] == 0xae:
-                raise RuntimeError("Side B retry failed")
+    def order(self):
+        """Read the message through the font and answer it."""
+        self.beats += 1
+        self.v.capture(self.out, f"lance{self.beats:02}")
+        cells = self.v.memory(0xe000 + 320 * 17, 320 * 5, self.bank)
+        text = bytes(GLYPHS.get(cells[i:i+8], 32) for i in range(0, len(cells), 8))
+        text = b" ".join(text.split())
+        for see, order in self.orders:
+            if text.startswith(see):
+                return order
+        raise RuntimeError(f"Unknown lance on screen: {text}")
+
+    def state(self, label, target, previous=None):
+        """Turn pages, fight and change disks until the game gets there."""
+        swaps = 0
+        while True:
+            _, ram = self.v.wait(label, lambda s, l, r: r[0x3f4] != previous
+                                 and r[0x3f0] in (target, NO_DISK, LANCE, PAGE))
+            scene = ram[0x3f5]
+            if 34 <= scene <= 37 and scene not in self.extras and ram[0x3f0] != NO_DISK:
+                self.v.capture(self.out, f"scene{scene}", scene)
+                self.extras.add(scene)
+            if ram[0x3f0] == target:
+                break
+            if ram[0x3f0] == NO_DISK:
+                if not self.v.sides or swaps:
+                    raise RuntimeError(f"{label}: unexpected missing art prompt")
+                self.v.capture(self.out, "swap")
+                self.v.swap()
+                self.v.keys("\r")
+                self.v.wait(label, lambda s, l, r: r[0x3f0] != NO_DISK)
+                swaps += 1
+                continue
+            swaps, previous = 0, ram[0x3f4]
+            self.v.keys("\r" if ram[0x3f0] == PAGE else self.order())
         # $ff17 doubles as RAM IRQ entry and the last bitmap row.
         # A write here causes intermittent hangs on disk access.
         if self.v.c128 and self.v.memory(0xff17, 0x1c, 4) != self.v.irq_stub:
@@ -384,7 +437,7 @@ class Native:
         return ram[0x3f1:0x3f4]
 
     def start(self):
-        self.state("title", 0xab)
+        self.state("title", TITLE)
         if self.v.cart:
             # CRT cold-starts before BASIC. Use the VIC debug frame's
             # reported origin, corrected for x64sc's PAL raster offset.
@@ -393,29 +446,24 @@ class Native:
             self.v.origin = x, (50 if h == 312 and y == 51 else y)
         self.v.capture(self.out, "title", 33)
         self.v.keys("C")
-        self.state("title credits", 0xaf)
+        self.state("title credits", CREDITS)
         self.v.capture(self.out, "credits", 33)
         self.v.keys("\r")
-        self.state("return from credits", 0xab)
-        self.extras = set()
+        self.state("return from credits", TITLE)
         self.v.keys("\r")
-        self.check(self.state("first room", 0xac), 1, 0)
+        self.check(self.state("first room", PROMPT), 1, 0)
         self.check(self.command("musica"), 1, 0)
         self.v.keys("creditos\r")
-        self.check(self.state("in-game credits", 0xaf, self.seq), 1, 0)
+        self.check(self.state("in-game credits", CREDITS, self.seq), 1, 0)
         self.v.capture(self.out, "ingame-credits", 1)
         self.v.keys("\r")
-        self.check(self.state("leave credits", 0xac), 1, 0)
+        self.check(self.state("leave credits", PROMPT), 1, 0)
         self.check(self.command("musica"), 1, 0)
         self.check(self.command("mira"), 1, 0)
 
     def command(self, cmd, last=False):
         self.v.keys(cmd + "\r")
-        result = self.state(cmd, 0xad if last else 0xac, self.seq)
-        if 34 <= self.picture <= 37 and self.picture not in self.extras:
-            self.v.capture(self.out, f"scene{self.picture}", self.picture)
-            self.extras.add(self.picture)
-        return result
+        return self.state(cmd, OVER if last else PROMPT, self.seq)
 
     def room(self, room):
         expected = self.v.capture(self.out, f"room{room:02}", room)
@@ -456,17 +504,17 @@ class Native:
             raise RuntimeError("Expected defeat at the gates of Burgos")
         self.v.capture(self.out, "defeat", 38)
         self.v.keys("R")
-        self.check(self.state("retry", 0xac), 4, 0)
+        self.check(self.state("retry", PROMPT), 4, 0)
         self.room(4)
 
     def check(self, state, room, score):
         if tuple(state[:2]) != (room, score):
-            raise RuntimeError(f"Expected room {room} ({score}/7), got {state[0]} ({state[1]}/7)")
+            raise RuntimeError(f"Expected room {room} ({score}/12), got {state[0]} ({state[1]}/12)")
 
     def inventory(self):
         self.command("i")
         # The inventory occupies rows 17-21 of the bitmap.
-        return self.v.memory(0xe000 + 320 * 17, 320 * 5, 4 if self.v.c128 else 1)
+        return self.v.memory(0xe000 + 320 * 17, 320 * 5, self.bank)
 
     def save(self):
         items = self.inventory()
@@ -481,24 +529,67 @@ class Native:
         if items != self.inventory():
             raise RuntimeError("RECUPERA did not restore inventory")
 
-    def finish(self):
+    def follow(self, name, arrive=lambda room: None):
+        """Play a route. "este=2" goes east and must arrive at room 2."""
+        room, score = 1, 0
+        for i, step in enumerate(ROUTES[name], 1):
+            cmd, _, to = step.partition("=")
+            now, points, _ = self.command(cmd, i == len(ROUTES[name]))
+            if to and now != int(to) or points < score:
+                raise RuntimeError(f"{step}: in room {now} with {points} deeds")
+            if now != room:
+                print(f"{i:3} {cidspec.RM[now-1]['name']} ({points}/12)", flush=True)
+                arrive(now)
+            room, score = now, points
         if self.v.ram()[0x3f3] != 2:
             raise RuntimeError("Expected victory")
-        if self.v.sides and not self.v.swapped:
-            raise RuntimeError("Did not swap sides")
-        if self.extras != {34, 35, 36, 37}:
-            raise RuntimeError(f"Missing story scenes, saw {self.extras}")
-        self.v.capture(self.out, "legend", 40)
-        self.v.keys("C")
-        self.state("ending credits", 0xaf)
-        self.v.capture(self.out, "ending-credits", 40)
+        return score
+
+    def home(self):
+        """The epilogue, page by page, and the title again."""
         self.v.keys("\r")
-        self.state("replay", 0xab)
+        self.state("replay", TITLE)
+
+
+class Enough(Exception):
+    pass
+
+
+def play_native(v, out, args):
+    ui = Native(v, out)
+    ui.start()
+    seen = {1: ui.room(1)}
+
+    def arrive(room):
+        if room in seen:
+            return
+        seen[room] = ui.room(room)
+        if room == 4:
+            if not args.skip_save:
+                ui.save()
+                print("GRABA / RECUPERA OK", flush=True)
+            if not args.full:
+                raise Enough
+            ui.retry()
+
+    try:
+        score = ui.follow("doce", arrive)
+    except Enough:
+        return
+    if score != 12 or len(seen) != 32 or ui.extras != {34, 35, 36, 37}:
+        raise RuntimeError(f"Incomplete: {score}/12, rooms {sorted(seen)}, scenes {ui.extras}")
+    if len(set(seen.values())) != len(seen):
+        raise RuntimeError("Duplicate or stale artwork on screen")
+    v.capture(out, "legend", 40)
+    ui.home()
+    print(f"{len(ROUTES['doce'])} commands, 12/12, epilogue and replay OK", flush=True)
 
 
 def play(v, out, args):
     boot(v)
-    ui = (Native if args.native else Classic)(v, out)
+    if args.native:
+        return play_native(v, out, args)
+    ui = Classic(v, out)
     ui.start()
     seen = {1: ui.room(1)}
     game = cidsim.Game()
@@ -514,8 +605,6 @@ def play(v, out, args):
                 if not args.skip_save:
                     ui.save()
                     print("GRABA / RECUPERA OK", flush=True)
-                if args.native and args.full:
-                    ui.retry()
                 if not args.full:
                     break
     if len(set(seen.values())) != len(seen):

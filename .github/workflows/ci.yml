@@ -47,7 +47,7 @@ jobs:
   native:
     name: Leyenda (C64, C128 and EasyFlash)
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -68,8 +68,12 @@ jobs:
           echo "CC65_HOME=$GITHUB_WORKSPACE/.local/cc65" >> "$GITHUB_ENV"
       - name: Compile both engines and verify all seven images
         run: |
-          python3 native/build.py
+          python3 native/build.py . "$RUNNER_TEMP/debug"
           git diff --exit-code -- 'leyenda*.d64' 'leyenda*.d81' 'leyenda64.crt'
+      # The committed images on a 6502, VIC-II and MMU written for this game.
+      # It needs no Commodore ROMs. See native/tools/machine.mjs.
+      - name: Play them, from Vivar to the last page
+        run: JOBS=4 node native/tools/test.mjs "$RUNNER_TEMP/debug" .
 
   playtest-deep:
     name: deep playtest (nightly / manual)

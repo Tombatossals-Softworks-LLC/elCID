@@ -1,0 +1,260 @@
+EL CID CAMPEADOR · EDICIÓN LEYENDA · SOLUCIÓN CON LAS DOCE GESTAS
+=================================================================
+
+112 órdenes. El asterisco señala una gesta. Ninguna es obligatoria
+para ganar. La edición clásica en BASIC tiene la suya en
+WALKTHROUGH.txt.
+
+Escribe sin tildes y con N en lugar de Ñ. RETURN pasa las páginas.
+Castilla tiene un plazo de nueve días y cada tres etapas pasa uno.
+
+
+--- CANTAR PRIMERO · EL DESTIERRO ---
+  1. lee carta
+  2. coge manto            (hace frío y no sólo para ti)
+  3. baja
+  4. coge silla            (sin ella no se monta a Babieca)
+  5. monta babieca
+  6. sube
+  7. este
+  8. este
+  9. habla nina
+ 10. da manto a la nina    (* Niña. También vale DA PAN)
+ 11. coge ensena
+ 12. este
+ 13. habla con martin
+ 14. coge todo             (pan y vino de Martín)
+ 15. sur
+ 16. coge arena
+ 17. cava                  (* Moneda)
+ 18. oeste
+ 19. llena arcas
+ 20. sella arcas
+ 21. empena arcas
+ 22. este
+ 23. este
+ 24. da oro
+ 25. mira jimena
+ 26. baja
+ 27. coge cuerda           (con ella nadie muere en Castejón)
+ 28. coge vianda
+ 29. sube
+ 30. este
+ 31. mira altar            (* Reliquia)
+ 32. oeste
+ 33. sur
+ 34. duerme                (* Gabriel. Te salvará de una muerte)
+
+--- LA FRONTERA ---
+ 35. este
+ 36. norte
+ 37. espera
+ 38. asalta
+ 39. este
+ 40. coge botin
+ 41. oeste
+ 42. sur
+ 43. este
+ 44. finge
+ 45. asalta
+ 46. libera cautivos       (* Cautivos)
+ 47. este
+ 48. da ensena
+ 49. ataca                 (lance: Fariz y Galve. * Minaya, ver abajo)
+ 50. oeste
+ 51. oeste
+ 52. envia parias
+ 53. sur
+ 54. ataca                 (lance: el conde de Barcelona)
+ 55. convida conde
+ 56. convida conde
+
+--- CANTAR SEGUNDO · LAS BODAS ---
+ 57. este
+ 58. convida moros         (* Piedad)
+ 59. este
+ 60. echa reliquia
+ 61. norte
+ 62. da vianda             (* Vianda)
+ 63. sur
+ 64. este
+ 65. asalta                (lance: el cerco de Valencia)
+ 66. oeste
+ 67. norte
+ 68. mira minaya
+ 69. sur
+ 70. este
+ 71. este
+ 72. asoma mirador
+ 73. norte
+ 74. coge gala
+ 75. sur
+ 76. abajo
+ 77. coge tizona
+ 78. mueve atril           (* Corona)
+ 79. paga deuda            (* Deuda. Las arcas iban llenas de arena)
+ 80. sube
+ 81. este
+ 82. mira flota
+ 83. este
+ 84. mira jeronimo
+ 85. cine tizona           (sin ella Búcar te mata)
+ 86. vence bucar           (dos lances seguidos: la batalla y el alcance)
+ 87. este
+ 88. da dones
+ 89. casa hijas
+ 90. doma leon             (lance. * León)
+ 91. calla                 (o RÍE, si te atreves)
+ 92. envia felez           (* Félez)
+
+--- CANTAR TERCERO · LA AFRENTA DE CORPES ---
+ 93. cabalga a corpes
+ 94. coge todo
+ 95. abajo
+ 96. socorre hijas
+ 97. sube
+ 98. este
+ 99. habla pero
+100. habla martin
+101. habla muno
+102. ata barba
+103. exige espadas
+104. exige dote            (da un ánimo más en el riepto)
+105. muestra jirones
+106. reta infantes         (lance: el riepto)
+107. sube
+108. da tizona
+109. da colada
+110. lidia                 (tres lances seguidos: los duelos)
+111. este
+112. acepta
+
+
+--- LOS LANCES ---
+
+En una batalla, un duelo o un pleito lees lo que ocurre y das una de
+tres órdenes, con su número o por su nombre. Un fallo cuesta un ánimo
+y, en batalla, uno de cada veinte hombres. Sólo pierdes el lance si te
+quedas sin ánimo. Los tres primeros, el león y Búcar se pueden volver
+a intentar. De los tres duelos hay que ganar dos.
+
+Una orden no sale en la lista. Cuando a Minaya le maten el caballo,
+escribe SOCORRE MINAYA (* Minaya). Con Asur en tierra no hay fallo
+posible, pero el epílogo se acordará de lo que elijas.
+
+Algunos golpes tienen dos versiones y sale una de ellas.
+
+LID CONTRA FARIZ Y GALVE
+  Vienen al paso, muy lejos aún. Si picáis ahora llegaréis
+  con los caballos sin aliento.                             2 AGUANTA
+  El cielo silba. Una nube de flechas sube de las filas de
+  Galve y empieza a caer.                                   2 AGUANTA
+  ¡Pero Bermúdez no puede más! Pica espuelas y se hunde
+  solo, con tu enseña, entre tres mil lanzas.               1 CARGA
+  Habéis roto la haz de parte a parte.                      3 TORNA
+  Galve huye demasiado despacio. Os mira, os llama.         2 AGUANTA
+  A Minaya le han matado el caballo.                        1 CARGA
+  Dos golpes yerras a Fariz. El tercero le corre loriga
+  abajo.                                                    1 CARGA
+
+LID EN EL PINAR DE TÉVAR
+  Bajan en calzas, en sillas de carrera con las cinchas
+  flojas.                                                   1 CARGA
+  Se frenan en el último repecho. Un silencio.              2 AGUANTA
+  El conde parte su gente en dos. Una mitad rodea el pinar
+  y os busca la espalda.                                    3 TORNA
+  Berenguer se queda solo con su seña.                      1 CARGA
+
+CERCO DE VALENCIA
+  Primera luna. Las torres rebosan de arqueros.             1 ESPERA
+  Primera luna. Un desertor jura que esta noche dejarán
+  abierta una puerta.                                       1 ESPERA
+  Quinta luna. El rey de Sevilla trae treinta mil a romper
+  el cerco.                                                 2 ASALTA
+  Séptima luna. Barro y fiebre. Los tuyos murmuran.         1 ESPERA
+  Novena luna. Se abre un postigo. Sale un anciano solo,
+  descalzo, con las llaves sobre un cojín.                  3 PARLAMENTA
+
+LID CONTRA BÚCAR
+  Don Jerónimo sale solo. Dos con la lanza, cinco con la
+  espada.                                                   1 CARGA
+  Minaya ha salido de noche con ciento treinta y ya está a
+  la espalda de Búcar.                                      2 AGUANTA
+  Por el palmeral asoman jinetes frescos.                   3 TORNA
+  Delante de las tiendas la arena está removida y cubierta
+  de cañas.                                                 2 AGUANTA
+  Fernando de Carrión, venido a ver la guerra, huye de un
+  solo moro.                                                1 CARGA
+
+EN ALCANCE DE BÚCAR
+  Una tienda caída cruza el camino. Búcar la rodea.         2 SALTA
+  Una acequia abierta de lado a lado.                       2 SALTA
+  Tuerce hacia las barcas siguiendo la orilla.              1 CORTA
+  Tres brazas de agua. Su caballo tropieza en la espuma.    3 HIERE
+
+EL LEÓN ANDA SUELTO
+  Azota las losas con la cola y enseña los dientes.         2 QUIETO
+  Diego huye al lagar gritando "¡No veré Carrión!".         2 QUIETO
+  Bosteza. Vuelve la cabeza hacia la luz del mirador y te
+  da el costado.                                            3 AVANZA
+  Lo tienes a un brazo. Te huele la mano.                   1 DOMA
+
+RIEPTO EN LAS CORTES
+  Fernando: "De condes venimos. ¡Más valemos sin ellas!     2 PERO
+  Diego: "Honra nos da dejarlas. ¿Quién ha visto nunca el
+  miedo en un infante de Carrión?"                          3 MARTÍN
+  Entra Asur González, colorado, arrastrando el armiño:
+  "¡Vuelva el Cid a Ubierna a picar sus molinos!"           1 MUÑO
+
+PERO CONTRA FERNANDO
+  Fernando pica primero. Trae la lanza baja, derecha al
+  corazón de Pero.                                          2 ESCUDO
+  Fernando se queda con medio palo en la mano y el pecho
+  descubierto.                                              1 LANZA
+  Otro encontronazo. Fernando da en tierra y busca a gatas
+  su espada.                                                3 ESPADA
+
+MARTÍN CONTRA DIEGO
+  Chocan. Se quiebran las dos lanzas a la vez.              3 ESPADA
+  Diego lleva la espada en la mano y no la usa.             2 ESCUDO
+
+MUÑO CONTRA ASUR
+  Asur carga como un toro. El suelo lo nota antes que tú.   2 ESCUDO
+  Tras el golpe, Asur se va de bruces sobre el cuello del
+  caballo.                                                  1 LANZA
+  Asur, en tierra. Muño tiene la lanza sobre su cara.       3 PERDONA
+
+
+--- LAS DOCE GESTAS ---
+
+Moneda      CAVA en la glera del Arlanzón.
+Niña        DA MANTO o DA PAN a la niña de Burgos.
+Reliquia    MIRA ALTAR en la capilla de Cardeña.
+Gabriel     DUERME en el vado del Duero.
+Cautivos    LIBERA CAUTIVOS en Alcocer. VENDERLOS da cincuenta lanzas.
+Minaya      SOCORRE MINAYA en la lid contra Fariz y Galve.
+Piedad      CONVIDA MOROS en la senda de Levante.
+Vianda      DA VIANDA en el real del Cid.
+Corona      MUEVE ATRIL en el tesoro de Valencia.
+Deuda       PAGA DEUDA cuando Valencia sea tuya, estés donde estés.
+León        DOMA LEÓN en el alcázar, después de las bodas.
+Félez       ENVÍA FÉLEZ tras tus hijas, antes de ir a Corpes.
+
+Con 11 o 12 gestas la última estrofa es la del Cantar entero. Cambia
+también con 9, con 6 y con 3. El epílogo recuerda qué fue de los
+prestamistas, los cautivos, Minaya, el león, Asur y la niña.
+
+
+--- LAS MUERTES ---
+
+Todas se anuncian antes en la sala. Tras una derrota pulsa R para
+volver al paso anterior. Si dormiste en el Duero, la primera vez no
+hará falta.
+
+  Forzar la puerta de Burgos.
+  Abrir las arcas ya selladas delante de los prestamistas.
+  Cruzar el Duero sin la enseña.
+  Beber del pozo de la huerta sin purgarlo.
+  Salir contra Búcar sin ceñir a Tizona.
+  Retar en las Cortes sin haber recobrado las espadas.
+  Perder dos duelos en el palenque.

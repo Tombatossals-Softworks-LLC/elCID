@@ -1,5 +1,8 @@
-EL CID CAMPEADOR - SOLUCION (107 ORDENES)
-============================================
+EL CID CAMPEADOR - EDICION CLASICA - SOLUCION (107 ORDENES)
+===========================================================
+
+Esta es la solucion de los discos en BASIC (elcid.d64 y elcid128.d64).
+La Edicion Leyenda tiene la suya en WALKTHROUGH-LEYENDA.txt.
 
 Escribe un verbo y un nombre. Tambien valen los articulos.
 Puedes decir COGE LA SILLA, HABLA CON LA NINA o VE AL ESTE.

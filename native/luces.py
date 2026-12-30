@@ -92,8 +92,22 @@ scenes = {
     40: [star(144,17), star(212,18,51), star(276,44,93), *motes((79,41),(39,31))],
 }
 
+# Durante un lance la batalla presta sus propios actores a la lámina.
+arrow = ("03030404080810103020",)*4
+clods = ("000000183c18", "0000183c7e3c", "00001824", "00000008")
+overlays = [
+    [(RAIN, c, x, y, t, arrow) for c,x,y,t in
+     ((15,88,2,0),(1,150,8,90),(12,206,0,171),(15,262,12,40),
+      (12,304,4,128),(1,120,22,213),(15,236,30,19),(12,180,16,107))],
+    [(DUST, c, x, y, t, clods) for c,x,y,t in
+     ((15,20,112,0),(12,66,116,47),(15,112,109,94),(9,150,117,11),
+      (12,196,113,58),(15,232,116,105),(9,268,110,22),(12,300,115,69))],
+]
+
 def animation(scene):
-    actors = scenes[scene]
+    return pack(scenes[scene])
+
+def pack(actors):
     assert 1 <= len(actors) <= 8
     shapes = list(dict.fromkeys(a[-1] for a in actors))
     assert len(shapes) <= 2
