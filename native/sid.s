@@ -373,17 +373,19 @@ ntsc:                       ; 1022727 Hz
 
 
 ; Vivar, Castilla, derrota, victoria, leyenda, Cardeña, frontera,
-; Levante, créditos, Corpes. The victory and legend share a refrain.
-tempo:   .byte 8,10,13,7,7,15,7,9,8,14
-timbre:  .byte $41,$11,$11,$41,$41,$11,$41,$11,$41,$11
-attack:  .byte $24,$05,$48,$15,$15,$58,$14,$14,$25,$37
-sustain: .byte $36,$28,$59,$36,$36,$89,$26,$48,$36,$69
-rhythm:  .byte 1,0,0,1,1,0,1,1,1,0
+; Levante, créditos, Corpes, lid, acecho. The victory and legend share a
+; refrain.
+tempo:   .byte 8,10,13,7,7,15,7,9,8,14,5,7
+timbre:  .byte $41,$11,$11,$41,$41,$11,$41,$11,$41,$11,$41,$11
+attack:  .byte $24,$05,$48,$15,$15,$58,$14,$14,$25,$37,$04,$26
+sustain: .byte $36,$28,$59,$36,$36,$89,$26,$48,$36,$69,$46,$58
+rhythm:  .byte 1,0,0,1,1,0,1,1,1,0,1,1
 modulation: .byte 0,12,18,12,0,244,238,244
-tune_lo: .lobytes opening,road,lament,joy,joy,abbey,march,garden,juglar,forest
-tune_hi: .hibytes opening,road,lament,joy,joy,abbey,march,garden,juglar,forest
+tune_lo: .lobytes opening,road,lament,joy,joy,abbey,march,garden,juglar,forest,battle,stalk
+tune_hi: .hibytes opening,road,lament,joy,joy,abbey,march,garden,juglar,forest,battle,stalk
 length:  .byte road-opening,lament-road,joy-lament,coda-joy,abbey-joy
-         .byte march-abbey,garden-march,juglar-garden,forest-juglar,end_score-forest
+         .byte march-abbey,garden-march,juglar-garden,forest-juglar,battle-forest,stalk-battle
+         .byte end_score-stalk
 T = 128    ; tie to the next zero
 ; Four groups per bar of 6/8. Each group is bass followed by three
 ; sixteenths on the treble course. A zero is a rest.
@@ -463,17 +465,33 @@ forest:
     .byte F2,A3+T,0,0, C3,0,0,G3, E2,F3+T,0,E3, 0,0,0,0
     .byte A2,C4+T,0,0, E3,E4+T,0,F4, B2,E4+T,0,0, 0,0,0,0
     .byte D3,D4+T,0,A3, F2,F3+T,0,0, E2,E3+T,0,0, 0,0,0,0
+; La lid. The march of Alcocer at a gallop, now climbing instead of calling.
+battle:
+    .byte D3,D5,0,D5, A2,C5,D5,0, D3,F5,0,E5, A2,D5,C5,A4
+    .byte C3,C5,0,C5, G2,A4,C5,0, C3,E5,0,D5, G2,C5,A4,G4
+    .byte D3,A4,D5,A4, A2,F5,0,E5, G2,D5,0,B4, D3,G5,F5,D5
+    .byte C3,E5,0,C5, G2,G4,C5,E5, A2,A5+T,0,0, A2,0,A4,C5
+    .byte F2,F5,0,F5, C3,E5,F5,0, G2,G5,0,F5, D3,D5,B4,D5
+    .byte C3,E5,G5,E5, G2,C5,0,G4, D3,D5+T,0,0, A2,0,A4,C5
+; Al acecho. Three notes that never settle, for lions and lawsuits.
+stalk:
+    .byte E3,0,E4,F4, E3,0,E4,0, F3,0,F4,G4, E3,0,E4,0
+    .byte E3,0,G4,A4, E3,0,G4,0, D3,0,F4,E4, E3,0,0,0
+    .byte A2,0,C5,B4, A2,0,A4,0, F2,0,A4,G4, F2,0,F4,0
+    .byte E2,0,E4,F4, B2,0,A4,G4, E2,F4,0,E4, B2,0,B3,D4
 end_score:
 
 ; Voice 3. Pitch slides are signed steps in the high frequency byte.
-;                         quill, hoof, honour, no, song, lift, latch, coin
-wave:    .byte $11,$11,$11,$11,$41,$11,$81,$11, $11,$11,$81,$41,$81,$81,$11,$11,$81,$11
-decay:   .byte $01,$02,$06,$15,$24,$03,$03,$04, $14,$09,$39,$14,$12,$05,$05,$03,$01,$04
-release: .byte $01,$02,$07,$04,$04,$03,$02,$06, $04,$1a,$58,$06,$01,$03,$02,$01,$01,$07
-cspeed:  .byte   3,  5,  5,  6,  7,  4,  6,  4,   4, 12,  9,  6,  4,  7,  5,  5,  3,  7
-slide:   .byte   0,255,  0,255,  0,  0,255,  0,   2,  0,255,  0,  0,255,  0,254,  0,  0
+;                         quill, hoof, honour, no, song, lift, latch, coin,
+; water, bell, lion, horn, page, step, dance, drum, rim, reply, clash, fall, gallop
+wave:    .byte $11,$11,$11,$11,$41,$11,$81,$11, $11,$11,$81,$41,$81,$81,$11,$11,$81,$11, $81,$81,$11
+decay:   .byte $01,$02,$06,$15,$24,$03,$03,$04, $14,$09,$39,$14,$12,$05,$05,$03,$01,$04, $06,$1b,$02
+release: .byte $01,$02,$07,$04,$04,$03,$02,$06, $04,$1a,$58,$06,$01,$03,$02,$01,$01,$07, $15,$0a,$01
+cspeed:  .byte   3,  5,  5,  6,  7,  4,  6,  4,   4, 12,  9,  6,  4,  7,  5,  5,  3,  7,   4, 12,  5
+slide:   .byte   0,255,  0,255,  0,  0,255,  0,   2,  0,255,  0,  0,255,  0,254,  0,  0,   0,254,255
 cstart:  .byte 0,hoof-cues,honour-cues,refuse-cues,canta-cues,lift-cues,lock-cues,gold-cues
          .byte water-cues,bell-cues,lion-cues,horn-cues,page-cues,step-cues,dance-cues,drum-cues,rim-cues,reply-cues
+         .byte clash-cues,fall-cues,gallop-cues
 cues:    .byte D4,0
 hoof:    .byte F3,C3,A2,D3,0
 honour:  .byte E4,B4,E5,G5,B5,E6,0
@@ -492,3 +510,6 @@ dance:   .byte G4,B4,D5,B4,G4,0
 drum:    .byte E3,0
 rim:     .byte D4,0
 reply:   .byte $ff,0
+clash:   .byte D6,A5,E6,0
+fall:    .byte E3,A2,0
+gallop:  .byte D3,A2,D3,D3,A2,D3,0

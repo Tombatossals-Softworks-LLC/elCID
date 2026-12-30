@@ -57,13 +57,16 @@ page:
     iny
     bne page
     inc $fe
+    lda $fe
+    cmp #$d0          ; The I/O chips begin here and so does the end.
+    beq done
     inc $fc
     lda $fc
     cmp #$a0
     bcc page
     inx
-    cpx #6
     bne bank
+done:
     lda #4
     sta $de02
     cli

@@ -1,6 +1,7 @@
 ; C128 native only. The cc65 game and its heap use RAM 0.
-; RAM 1 holds seven $1700-byte scenes, $1C00..$BCFF inclusive.
-; Leave the low system area alone and keep the KERNAL mapped.
+; RAM 1 holds six $1700-byte scenes, $0400..$8DFF inclusive, and the
+; bookshelf above them (see vault.s). BASIC never runs again, so its
+; variables there are ours. Keep the KERNAL mapped.
 ;
 ; FETCH and STASH are the C128 KERNAL thunks in common RAM. See Mapping
 ; the Commodore 128, pp. 86-87. They restore the caller's $FF00 on each
@@ -15,16 +16,16 @@ FADDR  = $02aa
 STASH  = $02af
 SADDR  = $02b9
 RAM1   = $4e
-SLOTS  = 7
+SLOTS  = 6
 
 .bss
 tags:  .res SLOTS
 
 .data
-order: .byte 0,1,2,3,4,5,6   ; most recently touched first
+order: .byte 0,1,2,3,4,5   ; most recently touched first
 
 .rodata
-pages: .byte $1c,$33,$4a,$61,$78,$8f,$a6
+pages: .byte $04,$1b,$32,$49,$60,$77
 
 .code
 ; unsigned char __fastcall__ cached(unsigned char scene)

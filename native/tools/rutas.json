@@ -1,0 +1,43 @@
+{
+"doce": [
+  "lee carta", "coge manto", "baja=3", "coge silla", "monta babieca", "sube=1",
+  "este=2", "este=4", "habla nina", "da manto a la nina", "coge ensena", "este=5",
+  "habla con martin", "coge todo", "sur=7", "coge arena", "cava", "oeste=6",
+  "llena arcas", "sella arcas", "empena arcas", "este=7", "este=8", "da oro",
+  "mira jimena", "baja=10", "coge cuerda", "coge vianda", "sube=8", "este=9",
+  "mira altar", "oeste=8", "sur=11", "duerme", "este=12", "norte=13",
+  "espera", "asalta", "este=14", "coge botin", "oeste=13", "sur=12",
+  "este=15", "finge", "asalta", "libera cautivos", "este=16", "da ensena",
+  "ataca", "oeste=15", "oeste=12", "envia parias", "sur=17", "ataca",
+  "convida conde", "convida conde", "este=18", "convida moros", "este=19", "echa reliquia",
+  "norte=21", "da vianda", "sur=19", "este=20", "asalta", "oeste=19",
+  "norte=21", "mira minaya", "sur=19", "este=20", "este=22", "asoma mirador",
+  "norte=24", "coge gala", "sur=22", "abajo=25", "coge tizona", "mueve atril",
+  "paga deuda", "sube=22", "este=23", "mira flota", "este=26", "mira jeronimo",
+  "cine tizona", "vence bucar", "este=27", "da dones", "casa hijas=22", "doma leon",
+  "calla", "envia felez", "cabalga a corpes=28", "coge todo", "abajo=30", "socorre hijas",
+  "sube=28", "este=29", "habla pero", "habla martin", "habla muno", "ata barba",
+  "exige espadas", "exige dote", "muestra jirones", "reta infantes", "sube=31", "da tizona",
+  "da colada", "lidia", "este=32", "acepta"
+],
+"ninguna": [
+  "baja", "coge silla", "monta babieca", "sube", "este", "este",
+  "coge ensena", "este", "habla con martin", "sur", "coge arena", "oeste",
+  "llena arcas", "sella arcas", "empena arcas", "este", "este", "da oro",
+  "sur", "este=12", "norte", "espera", "asalta", "este",
+  "coge botin", "oeste", "sur", "este=15", "finge", "asalta",
+  "vende cautivos", "este", "da ensena", "ataca", "oeste", "oeste",
+  "envia parias", "sur=17", "ataca", "convida conde", "convida conde", "este",
+  "este=19", "coge cidra", "echa cidra", "este", "asalta", "oeste",
+  "norte", "habla minaya", "sur", "este", "este", "asoma mirador",
+  "norte", "coge gala", "sur", "baja", "coge tizona", "sube",
+  "este", "este", "cine tizona", "ataca", "este=27", "besa rey",
+  "casa hijas=22", "cabalga a corpes", "coge todo", "baja", "coge agua", "da de beber a mis hijas",
+  "sube", "este=29", "ata barba", "exige espadas", "muestra jirones", "reta infantes",
+  "sube=31", "da a pero tizona", "da a martin colada", "lidia", "este", "acepta"
+],
+"ocultas": {
+  "A Minaya le han matado": "socorre minaya",
+  "Asur, en tierra": "perdona"
+}
+}
