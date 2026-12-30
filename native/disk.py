@@ -2,8 +2,9 @@
 
 Follows the allocation order of the 1541 and 1581 DOS. A file starts on the
 free track closest to the directory, each next sector is INTERLEAVE further,
-and the search only leaves a track when it is full. As in the real drive,
-the unused tail of the last sector keeps what the buffer held before.
+and the search only leaves a track when it is full. Past the last track it
+goes on from sector 0 on the other side of the directory. As in the real
+drive, the unused tail of the last sector keeps what the buffer held before.
 """
 
 class Disk:
@@ -43,6 +44,8 @@ class Disk:
         track = next((x for x in (*near, *far, *rest) if self.free[x]), None)
         if track is None:
             raise ValueError("Disk full")
+        if (track < self.home) != (t < self.home):
+            s = 0
         # The wrap uses the length of the track the head has moved to.
         # DOS 2.6 also steps one sector back.
         limit = self.sectors(track)
